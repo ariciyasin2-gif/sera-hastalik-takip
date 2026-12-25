@@ -1,0 +1,39 @@
+44991=KABAK ; Külleme (Erysiphe cichoracearum) ; 50 g/l Fenbuconazole ; Fungisit
+49188=KABAK ; Zararlı Yok (-) ; %1,18 2- (1-Naphthyl) Acetamıde (NAD) + %0,43 2- (1-Naphthyl) Acetic Acid (NAA) ; Bitki Gelişim Düzenleyicisi (BGD)
+90977=KABAK ; Kabakgillerde külleme (Erysiphe cichoracearum, Sphaerotheca fuliginea = Podosphaera xanthii) ; 250 g/l Azoxystrobin ; Fungisit
+92847=KABAK (Sera) ; Kabakgillerde külleme (Erysiphe cichoracearum, Sphaerotheca fuliginea = Podosphaera xanthii) ; 250 g/l Azoxystrobin ; Fungisit
+93063=KABAK ; Fide Kök Çürüklüğü (Phythium spp.) ; 350 g/l Metalaxyl-m ; Fungisit
+94526=KABAK ; KABAKGİLLERDE KÜLLEME (Erysiphe sp., Sphaerotheca sp) ; 75 g/l Fluxapyroxad + 50 g/l Difenoconazole ; Fungisit
+103761=KABAK ; Tütün beyazsineği (Bemisia tabaci) ; 25 g/l Deltamethrin ; İnsektisit
+104767=KABAK ; Sebze fidelerinde çökerten ve kök çürüklüğü (Fusarium solani, Rhizoctonia solani) ; 480 g/l Fludioxonil ; Fungisit
+107334=KABAK (Sera) ; Kabakgillerde külleme (Erysiphe cichoracearum, Sphaerotheca fuliginea = Podosphaera xanthii) ; 200 g/l Tebuconazole + 120 g/l Azoxystrobin ; Fungisit
+111612=KABAK (Sera) ; Kabakgillerde külleme (Erysiphe cichoracearum, Sphaerotheca fuliginea = Podosphaera xanthii) ; 200 g/l Fluopyram + 200 g/l Tebuconazole ; Fungisit
+111989=KABAK (Sera) ; Kabakgillerde mildiyö (Pseudoperonospora cubensis) ; 300 g/LPhosphorous Acid (mono ve di-potasyum tuzları) + 75 g/L Ametoctradin ; Fungisit
+113247=KABAK (Sera) ; Yaprakbitleri (Aphis gossypii, Myzus persicae) ; %50 Flonicamid ; İnsektisit
+114385=KABAK (Sera) ; Kabakgillerde külleme (Erysiphe cichoracearum, Sphaerotheca fuliginea = Podosphaera xanthii) ; 222,5 g/l Tea tree oil ; Fungisit
+114631=KABAK (Sera) ; Tütün beyazsineği (Bemisia tabaci) ; 100 g/l Cyantraniliprole ; İnsektisit
+119137=KABAK ; Yaprakbitleri (Aphis gossypii, Myzus persicae) ; %50 Flonicamid ; İnsektisit
+119536=KABAK (Sera) ; İki noktalı kırmızıörümcek (Tetranychus urticae) ; 50 g/l Hexythiazox ; Akarisit
+121640=KABAK (Sera) ; Tütün beyazsineği (Bemisia tabaci) ; 100 g/l Pyriproxyfen ; İnsektisit
+121705=KABAK (Sera) ; Külleme (Erysiphe cichoracearum) ; 51,3 g/l Cyflufenamid ; Fungisit
+125259=KABAK ; Külleme (Erysiphe cichoracearum) ; %80 Kükürt ; Fungisit
+127248=KABAK (Sera) ; Yaprakbitleri (Aphis pomi, Myzus persicae) ; %50 Flonicamid ; İnsektisit
+127497=KABAK ; Kabakgillerde mildiyö (Pseudoperonospora cubensis) ; 155 g/l Azoxystrobin + 15 g/l Oxathiapiprolin ; Fungisit
+127855=KABAK ; Yaprak galeri sinekleri (Liriomyza trifolii, Liriomyza bryoniae, Liriomyza huidobrensis) ; 480 g/l Spinosad ; İnsektisit
+132799=KABAK (Sera) ; Tütün beyazsineği (Bemisia tabaci) ; %20 Acetamiprid ; İnsektisit
+132855=KABAK ; Kabakgillerde külleme (Erysiphe cichoracearum, Sphaerotheca fuliginea = Podosphaera xanthii) ; %80 Kükürt ; Fungisit + Akarisit
+133117=KABAK (Sera) ; Kabakgillerde külleme (Erysiphe cichoracearum, Sphaerotheca fuliginea = Podosphaera xanthii) ; 51,3 g/l Cyflufenamid ; Fungisit
+133362=KABAK (Sera) ; İki noktalı kırmızıörümcek (Tetranychus urticae) ; 18 g/l Abamectin ; Akarisit
+136654=KABAK (Sera) ; Kabakgillerde mildiyö (Pseudoperonospora cubensis) ; 515 g/l Propamocarb-hydrochloride + 137 g/l Ametoctradin ; Fungisit
+138155=KABAK ; Kabakgillerde külleme (Erysiphe cichoracearum, Sphaerotheca fuliginea = Podosphaera xanthii) ; 500 g/l Metrafenone ; Fungisit
+141211=KABAK ; Kabakgillerde mildiyö (Pseudoperonospora cubensis) ; %57 Metiram + %4,8 Cymoxanil ; Fungisit
+141865=KABAK ; KABAKGİLLERDE KÜLLEME (Erysiphe sp., Sphaerotheca sp) ; %50 Kresoxim-methyl ; Fungisit
+145863=KABAK (Sera) ; KABAKGİLLERDE KÜLLEME (Erysiphe sp., Sphaerotheca sp) ; 75 g/l Fluxapyroxad + 50 g/l Difenoconazole ; Fungisit
+149528=KABAK (Sera) ; İki noktalı kırmızıörümcek (Tetranychus urticae) ; 9,3 g/l Milbemectin ; Akarisit
+150036=KABAK ; Zararlı Yok (-) ; 25 g/l Sodium 1-Naphthaline Acetate + 3 g/l Sodium Para Nitrophenolate + 2 g/l Sodium Ortho Nitrophenolate + 1 g/l Sodium Penta Nitroguaiacolate ; Bitki Gelişim Düzenleyicisi (BGD)
+171758=KABAK (Sera) ; İki noktalı kırmızıörümcek (Tetranychus cinnabarinus = Tetrancyhus urticae) ; 9,3 g/l Milbemectin ; Akarisit
+177338=KABAK ; Zararlı Yok (-) ; %1,18 2-(1-Naphthyl) acetamide (NAD) + %0,43 1-Naphthylacetic acid (NAA) ; Bitki Gelişim Düzenleyicisi (BGD)
+179239=KABAK (Sera) ; Kabakgillerde külleme (Erysiphe cichoracearum, Sphaerotheca fuliginea = Podosphaera xanthii) ; 250 g/l Fluopyram+ 250 g/l Trifloxystrobin ; Fungisit
+184348=KABAK ; Kabakgillerde külleme (Erysiphe cichoracearum, Sphaerotheca fuliginea = Podosphaera xanthii) ; 200 g/l Boscalid + 100 g/l Kresoxim-methyl ; Fungisit
+185350=KABAK ; ÇÖKERTEN (Fusarim spp. Pythium spp.) ; 360 g/l Hymexazole ; Fungisit
+186043=KABAK (Sera) ; Kabakgillerde mildiyö (Pseudoperonospora cubensis) ; 200 g/l Azoxystrobin + 125 g/l Difenoconazole ; Fungisit
