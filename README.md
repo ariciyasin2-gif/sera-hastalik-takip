@@ -7,6 +7,10 @@ Serada telefonla çekilen fotoğraftan sakız kabakta hastalık, zararlı ve bes
 - **Kontrol:** Yaprak fotoğrafından olası hastalığı, zararlıyı ya da besin eksikliğini tahmin eder.
 - **Kayıtlar ve harita:** Kontrolleri sera ve sıraya göre saklar, yayılışı haritada gösterir.
 - **İlaç:** İlaç ve gübre defteri tutar. Bir ilacın yasaklı, reçeteli ya da kabakta ruhsatlı olup olmadığını adından veya etiket fotoğrafından arar.
+- **Etki grubu uyarısı:** Aynı seraya son 30 günde atılan son iki ilaçtan biriyle aynı etki grubunda (FRAC ya da IRAC) bir ilaç yazınca uyarır. Üst üste aynı grup hastalığı ya da böceği ilaca alıştırır.
+- **İlaç işe yaradı mı:** Defterde her ilacın altında, o serada ilaçtan önceki ve sonraki kontrolün karşılaştırması görünür.
+- **Yüksek nem süresi:** Kontrolde son 24 saatte nemin kaç saat %90'ın üstünde kaldığını yazabilirsin. Uzun süre ıslak kalan yaprakta mildiyö kolay bulaştığı için risk buna göre hesaplanır.
+- **Excel'e aktar:** Kayıtlar ve ilaç defteri Excel'de açılan bir dosya olarak indirilir.
 - **Rehber:** Kabak hastalıkları, zararlıları, besin eksiklikleri ve yetiştirme bilgisi.
 
 ## Nasıl kullanılır?
@@ -105,6 +109,22 @@ Uygulama Claude içinde çalışmak için yazıldı. Fotoğraf okuma ve kayıt s
 | `gun.txt` | Son ilaçlama ile hasat arasındaki gün sayısı |
 
 Uygulama listeleri `index.html` içindeki kopyadan okur. `veri/` kaynağı göstermek için durur.
+
+## Home Assistant
+
+`home-assistant/` klasöründeki paket, seradaki Zigbee termometrenin nem verisinden son 24 saatteki yüksek nem süresini sayar ve risk yüksekse sabah telefona bildirim gönderir. Kurulum: `home-assistant/BENIOKU.md`.
+
+## Geliştirenler için
+
+Uygulama tek dosyadır, `index.html` olarak kalmalı.
+
+- **Testler:** `node --test test/ilac.test.mjs` ilaç sorgusunu bilinen ilaçlarla dener (yasaklı, ruhsatlı, reçeteli, hasada gün, etki grubu). GitHub'a her gönderimde kendiliğinden çalışır. `index.html` içindeki `YARDIMCI-BASLA`, `TEST-BASLA` ve `TEST-BITTI` işaretlerini silme, testler bu aralığı okur.
+- **Bakanlık listesini yenileme:**
+  1. Bakanlığın sitesinden yeni listeleri al, `veri/` klasöründeki dosyaları aynı biçimde güncelle.
+  2. `node araclar/liste-guncelle.mjs` çalıştır. Uygulamadaki kopyayla farkları listeler, hiçbir şeyi değiştirmez.
+  3. `node araclar/liste-guncelle.mjs --yaz --tarih YYYY-AA-GG` yasaklı listeyi `index.html` içine yazar ve liste tarihini değiştirir.
+  4. Kabak tavsiyelerindeki farkları (`KABAK` tablosu) araç yazmaz, listelediği farkları elle düzelt. Yeni etken madde geldiyse `GRUP` içine etki grubunu da ekle.
+  5. Testleri çalıştır.
 
 ## Uyarı
 
