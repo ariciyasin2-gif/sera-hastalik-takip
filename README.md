@@ -8,13 +8,15 @@ Serada telefonla çekilen fotoğraftan sakız kabakta hastalık, zararlı ve bes
 - **Kayıtlar ve harita:** Kontrolleri sera ve sıraya göre saklar, yayılışı haritada gösterir.
 - **İlaç:** İlaç ve gübre defteri tutar. Bir ilacın yasaklı, reçeteli ya da kabakta ruhsatlı olup olmadığını adından veya etiket fotoğrafından arar.
 - **Etki grubu uyarısı:** Aynı seraya son 30 günde atılan son iki ilaçtan biriyle aynı etki grubunda (FRAC ya da IRAC) bir ilaç yazınca uyarır. Üst üste aynı grup hastalığı ya da böceği ilaca alıştırır.
-- **İlaç işe yaradı mı:** Defterde her ilacın altında, o serada ilaçtan önceki ve sonraki kontrolün karşılaştırması görünür.
+- **İlaç işe yaradı mı:** Defterde her ilacın altında, ilaçtan önce sorunlu olan sıraların sonraki kontrolü görünür. Yalnızca aynı sıralar karşılaştırılır, bu yüzden ilaçtan sonra aynı sırayı tekrar çek.
 - **Yüksek nem süresi:** Kontrolde son 24 saatte nemin kaç saat %90'ın üstünde kaldığını yazabilirsin. Uzun süre ıslak kalan yaprakta mildiyö kolay bulaştığı için risk buna göre hesaplanır.
 - **Excel'e aktar:** Kayıtlar ve ilaç defteri Excel'de açılan bir dosya olarak indirilir.
 - **Yarın riski:** Ayarlar'a seranın ilçesini yazınca Claude yarının hava tahminini internette arar. Uygulama nem ve sıcaklığa bakıp mildiyö, kurşuni küf ve soğuk için riski bir gün önceden gösterir. Tahmini telefonundaki hava uygulamasından kendin de yazabilirsin. Dış hava tahminidir; sera içi farklıdır.
 - **Ne çıktı, nereye yayıldı:** Haritada bir sorun seçince son 7 günde ve önceki 7 günde görüldüğü sıralar renkli görünür, yeni yayıldığı sıralar "+" ile işaretlenir.
-- **Yapışkan tuzak sayımı:** Tuzak sayfasında sarı ya da mavi tuzağın fotoğrafını çek. Fotoğraf dört parçaya bölünüp Claude'a gönderilir, beyazsinek, thrips ve diğer böcekler sayılır. Sayıyı düzeltip kaydedersin. Tuzak başına haftalık yakalama grafiği çıkar, artış olunca uyarır. Tuzak yenilenmediyse yeni yakalananlar önceki sayımdan çıkarılarak hesaplanır.
+- **Yapışkan tuzak sayımı:** Tuzak sayfasında sarı ya da mavi tuzağın fotoğrafını çek. Fotoğraf dört parçaya bölünüp Claude'a gönderilir, beyazsinek, thrips ve diğer böcekler sayılır. Sayıyı düzeltip kaydedersin. Tuzak başına haftalık yakalama grafiği çıkar, artış olunca uyarır. Tuzak yenilenmediyse yeni yakalananlar önceki sayımdan çıkarılarak hesaplanır. Tuzağın iki yüzü doluysa ikinci yüzü “Öbür yüzü, üstüne ekle” ile aynı sayıma eklersin.
 - **Hatırlatmalar:** Kontrol sayfasında; bir seraya ayarladığın gün kadar bakılmadıysa, ilacın tekrar zamanı geldiyse (deftere "kaç gün sonra tekrar" yazınca), tuzaklar sayılmadıysa ve tekrar çekme günü geldiyse hatırlatır. "Tamam" o gün için gizler. Hatırlatmalar uygulama açılınca görünür, telefona bildirim gelmez.
+- **Bekleme günü uyarısı:** Hasada kaç gün bekleneceğini yazmadığın ilaç için Kontrol ve İlaç sayfasında uyarı çıkar.
+- **Sera adları:** “1. sera”, “1.sera” ve “1 sera” aynı sayılır. Haritanın altından yanlış yazılmış bir serayı başkasıyla birleştirebilir (geri alınabilir) ya da izlemeyi bırakabilirsin.
 - **Haftalık özet:** Kayıtlar sayfasındaki düğmeyle açılır. Her serada hangi sorunun arttığını, gerilediğini, yeni çıktığını, tuzak sayılarını ve atılan ilaçları gösterir. Metni kopyalayıp ziraat mühendisine gönderebilir ya da dosya olarak indirebilirsin.
 - **Rehber:** Kabak hastalıkları, zararlıları, besin eksiklikleri ve yetiştirme bilgisi.
 

@@ -196,7 +196,7 @@ summary{cursor:pointer;min-height:44px;padding-block:10px;font-weight:600}
 <div class="chips" id="c-sk" style="margin:0" role="group" aria-label="Liste"><button data-sk="kabak">Kabakta ruhsatlı</button><button data-sk="yasak">Yasaklı</button><button data-sk="recete">Reçeteli</button></div>
 <p class="msg" id="s-eski" hidden>Bu liste 4 aydan eski. Yeni yasak gelmiş olabilir, Bakanlığın sitesinden de bak.</p>
 <p class="soft" id="s-say" role="status" style="min-height:0"></p><div id="sorgu"></div></div>
-<div class="kut"><h3>Bu bilgi nereden?</h3><p>Listeler 25 Aralık 2026’da Tarım ve Orman Bakanlığı’nın sitesinden alındı. Kendiliğinden yenilenmez.</p>
+<div class="kut"><h3>Bu bilgi nereden?</h3><p>Listeler Tarım ve Orman Bakanlığı’nın sitesinden alındı. Alındığı gün: <b id="s-listegun"></b>. Kendiliğinden yenilenmez.</p>
 <ul><li><a href="https://bku.tarimorman.gov.tr/AktifMadde/YasakliKisitliExcelFileList" target="_blank" rel="noopener">2026 yasaklı etken madde listesi</a></li><li><a href="https://bku.tarimorman.gov.tr/Kullanim/TavsiyeArama" target="_blank" rel="noopener">Kabak için ruhsatlı ilaçlar</a></li><li><a href="https://bitkirecete.tarimorman.gov.tr/Sayfa/Detay/2264" target="_blank" rel="noopener">Reçeteli etken maddeler</a></li></ul>
 <p><b>Zehir grubu:</b> Baktığım Bakanlık sayfalarında yazmıyor. İlacın etiketindeki tehlike işaretine bak.</p>
 <p><b>Etki grubu:</b> İlacın nasıl öldürdüğünü gösteren uluslararası numaradır (FRAC ve IRAC). Hep aynı numarayı atarsan hastalık ya da böcek ilaca alışır.</p></div></div>
@@ -205,7 +205,7 @@ summary{cursor:pointer;min-height:44px;padding-block:10px;font-weight:600}
 <div><label for="u-ad">Ne attın ya da ne yaptın?</label><input id="u-ad" maxlength="80" placeholder="Etiketteki adını yaz" autocomplete="off"><p id="u-durum" role="status" hidden style="margin-top:8px"></p><p id="u-grup" class="msg" role="status" hidden style="margin-top:8px"></p><div class="row" style="margin-top:8px"><button type="button" data-etcek="form">Etiketin fotoğrafından oku</button></div></div>
 <div><label for="u-bolum">Hangi sera?</label><input id="u-bolum" maxlength="60" placeholder="Boş bırakırsan bütün seralar" autocomplete="off"><div class="chips" id="c-ubolum"></div></div>
 <div class="cift"><div><label for="u-tarih">Tarih (boşsa bugün)</label><input id="u-tarih" type="date"></div><div><label for="u-bekle">Hasada kaç gün?</label><input id="u-bekle" inputmode="numeric" maxlength="3" placeholder="Etikete bak"></div></div>
-<p class="soft">Hasada kaç gün beklemen gerektiği ilacın etiketinde yazar. Uygulama bu sayıyı tahmin etmez.</p>
+<p class="soft">Hasada kaç gün beklemen gerektiği ilacın etiketinde yazar. Uygulama bu sayıyı tahmin etmez. Etikette bekleme yok diyorsa 0 yaz.</p>
 <div><label for="u-tekrar">Kaç gün sonra tekrar atılacak? (isteğe bağlı)</label><input id="u-tekrar" inputmode="numeric" maxlength="2" placeholder="Örn. 7" autocomplete="off"><p class="soft" style="margin-top:6px">Yazarsan zamanı gelince Kontrol sayfasında hatırlatırım.</p></div>
 <div><label for="u-not">Miktar ve not (isteğe bağlı)</label><input id="u-not" maxlength="200" autocomplete="off"></div>
 <p class="msg k" id="u-hata" role="alert" hidden></p>
@@ -219,6 +219,7 @@ summary{cursor:pointer;min-height:44px;padding-block:10px;font-weight:600}
 #v-tuzak .w,#v-ozet .w{display:grid;gap:22px;padding-block:22px}#f-tuzak{gap:16px}
 .sayac{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
 .tf{margin:0;position:relative}.tf img{display:block;width:100%;max-height:50vh;object-fit:contain;border-radius:12px;background:#0d2616}.tf button{position:absolute;right:8px;bottom:8px;background:#0d2616;color:#fff;border-color:#0d2616;min-height:44px}
+.tzs{display:grid;grid-template-columns:56px minmax(0,1fr) auto}.tzs img,.tzs .yok{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--field)}.tzs .yok{background:var(--pale)}
 .hg{display:grid;gap:6px}.hg>div{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
 .cb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}.cb span{display:block}.cb i{display:block;height:18px;border-radius:4px}.cb b{min-width:2.5em;text-align:end}
 i.bs{background:var(--leaf)}i.th{background:light-dark(#2f6fb0,#7fb6ee)}.acik i.bs,.acik i.th{border:0}
@@ -226,13 +227,14 @@ i.bs{background:var(--leaf)}i.th{background:light-dark(#2f6fb0,#7fb6ee)}.acik i.
 <div class="w"><h2>Yapışkan tuzak sayımı</h2>
 <p>Sarı ya da mavi tuzağın fotoğrafını çek, Claude beyazsinek ve thripsleri saysın. Sayıyı kontrol edip kaydet; haftalık grafik aşağıda çıkar.</p>
 <form class="kut" id="f-tuzak" novalidate>
-<div class="cekim"><button type="button" class="ana" id="t-cek">Tuzağın fotoğrafını çek</button><button type="button" id="t-gal">Galeri</button><p class="soft">Tuzağı düz tut, bütün tuzak kareye girsin, gölge ve parlama olmasın. İki yüzü de doluysa ayrı ayrı say.</p></div>
+<div class="cekim"><button type="button" class="ana" id="t-cek">Tuzağın fotoğrafını çek</button><button type="button" id="t-gal">Galeri</button><p class="soft">Tuzağı düz tut, bütün tuzak kareye girsin, gölge ve parlama olmasın. İki yüzü de doluysa önce bir yüzünü kaydet, sonra öbür yüzünü çekip “Öbür yüzü, üstüne ekle”yi seç.</p></div>
 <input type="file" id="tf-cek" accept="image/*" capture="environment" hidden><input type="file" id="tf-galeri" accept="image/*" hidden>
 <div id="t-foto"></div>
 <div><label for="t-bolum">Hangi sera?</label><input id="t-bolum" maxlength="60" placeholder="Örn. 1. sera" autocomplete="off"><div class="chips" id="c-tbolum"></div></div>
 <div class="cift"><div><label for="t-sira">Hangi sıranın yanında? (isteğe bağlı)</label><input id="t-sira" inputmode="numeric" maxlength="3" placeholder="Örn. 4" autocomplete="off"></div><div role="group" aria-labelledby="l-renk"><label id="l-renk">Tuzak rengi</label><div class="chips" style="margin-top:0"><button type="button" data-renk="sari">Sarı</button><button type="button" data-renk="mavi">Mavi</button></div></div></div>
-<p class="msg" id="t-onceki" hidden></p>
-<div class="cift"><div id="t-gunk"><label for="t-gun">Kaç gündür asılı?</label><input id="t-gun" inputmode="numeric" maxlength="2" placeholder="7" autocomplete="off"></div><div role="group" aria-labelledby="l-tyeni"><label id="l-tyeni">Saydıktan sonra yeni tuzak asıyor musun?</label><div class="chips" style="margin-top:0"><button type="button" data-tyeni="1">Evet</button><button type="button" data-tyeni="0">Hayır</button></div></div></div>
+<div id="t-no" role="group" aria-label="Hangi tuzak?" hidden></div>
+<p class="msg" id="t-onceki" hidden></p><div id="t-ayni" role="group" aria-label="Bugünkü sayım" hidden></div>
+<div class="cift" id="t-bilgi"><div id="t-gunk"><label for="t-gun">Kaç gündür asılı?</label><input id="t-gun" inputmode="numeric" maxlength="2" placeholder="7" autocomplete="off"></div><div role="group" aria-labelledby="l-tyeni"><label id="l-tyeni">Saydıktan sonra yeni tuzak asıyor musun?</label><div class="chips" style="margin-top:0"><button type="button" data-tyeni="1">Evet</button><button type="button" data-tyeni="0">Hayır</button></div></div></div>
 <button type="button" id="t-say" hidden>Fotoğraftan say</button>
 <div id="t-durum" role="status"></div>
 <div class="sayac"><div><label for="t-beyazsinek">Beyazsinek</label><input id="t-beyazsinek" inputmode="numeric" maxlength="5" placeholder="0"></div><div><label for="t-thrips">Thrips</label><input id="t-thrips" inputmode="numeric" maxlength="5" placeholder="0"></div><div><label for="t-yaprakbiti">Kanatlı yaprak biti</label><input id="t-yaprakbiti" inputmode="numeric" maxlength="5" placeholder="0"></div><div><label for="t-galeri">Galeri sineği</label><input id="t-galeri" inputmode="numeric" maxlength="5" placeholder="0"></div><div><label for="t-diger">Diğer böcek</label><input id="t-diger" inputmode="numeric" maxlength="5" placeholder="0"></div></div>
@@ -296,6 +298,8 @@ const gunYaz=t=>{const d=new Date(t);return isNaN(d)?'':`${d.getDate()} ${AY[d.g
 const gunKisa=s=>{const [y,a,g]=String(s).split('-').map(Number);return g+' '+(AY[a-1]||'')+(y!==new Date().getFullYear()&&Math.abs(y-new Date().getFullYear())>1?' '+y:'')};
 const gunFark=(a,b)=>{const f=x=>{const [y,m,d]=x.split('-').map(Number);return Date.UTC(y,m-1,d)};return Math.round((f(b)-f(a))/864e5)};
 const src=f=>/^blob:/.test(f)?f:'/_blob/'+encodeURIComponent(f);
+/* "1. sera", "1.sera" ve "1 sera" aynı seradır; "1.1 sera" ile "11 sera" değildir */
+const seraH=x=>String(x||'').trim().toLocaleLowerCase('tr').replace(/(\d)[\s.,-]+(?=\d)/g,'$1_').replace(/[\s.,-]+/g,'');
 /* YARDIMCI-BITTI */
 /* OZELLIK-BASLA: test/ozellik.test.mjs bu aradaki saf fonksiyonları okur. Sayfaya dokunmazlar. */
 const gunEkle=(t,n)=>{const [y,a,g]=String(t).split('-').map(Number);return gun(new Date(y,a-1,g+n))};
@@ -305,11 +309,12 @@ const yuvarla=x=>Math.round(x*10)/10;
 /* yarın riski: dış hava tahmininden. Kaynaklar: mildiyö 20-22 °C ve %90 nem, yaprak 6 saatten uzun ıslak kalınca kolay bulaşır (Bakanlık talimatı, Cornell). Soğuk gece + yüksek nemde sera örtüsünde su toplanır. */
 function yarinRisk(h){const L=[];let s=0;if(!h||h.min==null&&h.max==null&&h.nemMax==null&&h.nemSaat==null)return{seviye:'yok',L,yap:[]};
  const ekle=(d,t,id)=>{L.push([d,t,id||'']);s=Math.max(s,d==='k'?2:d==='m'?1:0)};
- const {min,max,nemMax,nemMin,yagis}=h;let islak=h.nemSaat,tahmini=false;
+ const {min,max,nemMax,nemMin,yagis}=h;let islak=h.nemSaat,tahmini=false;const nemYok=nemMax==null&&islak==null;
  if(islak==null&&nemMax!=null){islak=nemMax>=97?6:nemMax>=92?3:0;tahmini=true}
  const ilik=max==null||max>=12,ys=tahmini?'yaklaşık ':'';
  if(islak!=null&&islak>=6&&ilik)ekle('k',`Yarın nem ${ys}${islak} saat %90’ın üstünde kalacak. Serada yaprak uzun süre ıslak kalır, mildiyö için en riskli hava bu.`,'mildiyo');
  else if(ilik&&(islak!=null&&islak>=3||yagis===true&&nemMax!=null&&nemMax>=85))ekle('m','Yarın nem yüksek. Yaprakta su kalırsa mildiyö riski artar.','mildiyo');
+ if(nemYok&&yagis===true)ekle('m','Yağmur bekleniyor ama nem bilinmiyor. Yağışlı günde yaprak ıslak kalabilir, mildiyö için dikkatli ol.','mildiyo');
  if(min!=null&&min<=12&&nemMax!=null&&nemMax>=90)ekle(islak!=null&&islak>=6?'k':'m',`Gece ${min} °C ve nem yüksek. Soğuk gecede sera örtüsünde su toplanıp bitkiye damlar; kurşuni küf kolay başlar.`,'kursunikuf');
  if(max!=null&&max>=24&&islak!=null&&islak>=6)ekle('m','Ilık ve ıslak hava köşeli yaprak lekesine (bakteri) de uygun.','koseli');
  if(min!=null&&min<8)ekle('k',`Gece ${min} °C bekleniyor. Kabak 8-10 °C’nin altında gelişmez. Akşam serayı erken kapat, ısıtman varsa hazırla.`);
@@ -318,20 +323,25 @@ function yarinRisk(h){const L=[];let s=0;if(!h||h.min==null&&h.max==null&&h.nemM
  if(max!=null&&max>35)ekle('m','Çok sıcak. Meyve tutması zorlaşır, iyi havalandır.');
  const hastalik=L.some(x=>['mildiyo','kursunikuf','koseli'].includes(x[2])&&x[0]!=='s');
  const yap=!hastalik?[]:['Sabah güneş doğunca hemen havalandır, yaprak çabuk kurusun.','Sulamayı sabah yap, akşam sulama.','Yaprak altına bak, ilk lekeyi erken yakala.'].concat(L.some(x=>x[0]==='k'&&x[2])?['Koruyucu ilaç gerekecekse bugünden ziraat mühendisine danış.']:[]);
- return{seviye:['dusuk','orta','yuksek'][s],L,yap,islak,tahmini}}
+ return{seviye:nemYok&&!s?'bilinmiyor':['dusuk','orta','yuksek'][s],L,yap,islak,tahmini,nemYok}}
 /* Claude'un hava cevabını denetle; uymayan sayıyı at */
 function havaTemiz(r,yarin){if(!r||typeof r!=='object'||Array.isArray(r))return null;const y=(s,n)=>typeof s==='string'?s.trim().slice(0,n):'';
  const v={tarih:/^\d{4}-\d\d-\d\d$/.test(r.tarih)?r.tarih:'',yer:y(r.yer,80),min:sinir(r.min,-30,50),max:sinir(r.max,-30,55),nemMin:sinir(r.nemMin,0,100),nemMax:sinir(r.nemMax,0,100),nemSaat:sinir(r.nemSaat,0,24),yagis:typeof r.yagis==='boolean'?r.yagis:null,ozet:y(r.ozet,200),
   kaynak:(Array.isArray(r.kaynaklar)?r.kaynaklar:[]).filter(k=>k&&typeof k.url==='string'&&/^https:\/\/[^\s"<>]+$/.test(k.url.trim())).slice(0,3).map(k=>({ad:y(k.ad,60)||k.url.trim().replace(/^https:\/\/(www\.)?/,'').split('/')[0],url:k.url.trim()}))};
  if(v.min!=null&&v.max!=null&&v.min>v.max)[v.min,v.max]=[v.max,v.min];if(v.nemMin!=null&&v.nemMax!=null&&v.nemMin>v.nemMax)[v.nemMin,v.nemMax]=[v.nemMax,v.nemMin];
  if(v.nemSaat!=null)v.nemSaat=Math.round(v.nemSaat);
- if(yarin&&v.tarih&&v.tarih!==yarin)return null;if(v.min==null&&v.max==null&&v.nemMax==null)return null;return v}
+ if(yarin&&v.tarih!==yarin)return null;if(v.min==null&&v.max==null&&v.nemMax==null)return null;return v}
 /* yapışkan tuzak */
 const TZAD={beyazsinek:'Beyazsinek',thrips:'Thrips',yaprakbiti:'Kanatlı yaprak biti',galeri:'Galeri sineği',diger:'Diğer böcek'},TZ=Object.keys(TZAD);
-const tuzakAnahtar=t=>[kucukH(t.bolum),t.sira||'',t.renk==='mavi'?'mavi':'sari'].join('|');
+const tuzakYeri=t=>[seraH(t.bolum),t.sira||'',t.renk==='mavi'?'mavi':'sari'].join('|'),tuzakAnahtar=t=>tuzakYeri(t)+'|'+(t.no||1);
 /* yenilenmeyen tuzakta sayı birikir: yeni yakalananı bir önceki sayımdan çıkararak bul, 7 güne çevir */
+/* aynı tuzağın aynı gün yazılan sayımları (ön ve arka yüz) tek sayımdır, toplanır */
+function tuzakGunluk(T){const m=new Map();for(const t of [...T].sort((a,b)=>a.tarih<b.tarih?-1:a.tarih>b.tarih?1:(a.olustu||0)-(b.olustu||0))){const k=tuzakAnahtar(t)+t.tarih,o=m.get(k);
+  if(!o){m.set(k,{...t,say:{...t.say},idler:[t.id]});continue}
+  for(const z of TZ)o.say[z]=(o.say[z]||0)+(t.say?.[z]||0);o.idler.push(t.id);o.yeni=t.yeni;o.gun=o.gun&&t.gun?Math.max(o.gun,t.gun):o.gun||t.gun;o.foto=[...(o.foto||[]),...(t.foto||[])];if(t.not)o.not=[o.not,t.not].filter(Boolean).join(' · ')}
+ return[...m.values()]}
 function tuzakNet(T){const son={},R=[];
- for(const t of [...T].sort((a,b)=>a.tarih<b.tarih?-1:a.tarih>b.tarih?1:(a.olustu||0)-(b.olustu||0))){const k=tuzakAnahtar(t),o=son[k],birikti=o&&!o.yeni;
+ for(const t of tuzakGunluk(T)){const k=tuzakAnahtar(t),o=son[k],birikti=o&&!o.yeni;
   const g=Math.max(1,birikti?gunFark(o.tarih,t.tarih):t.gun||(o?gunFark(o.tarih,t.tarih):7)),net={},hafta={};
   for(const z of TZ){const n=t.say?.[z]||0;net[z]=birikti?Math.max(0,n-(o.say?.[z]||0)):n;hafta[z]=yuvarla(net[z]/g*7)}
   R.push({...t,g,net,hafta});son[k]=t}
@@ -339,7 +349,7 @@ function tuzakNet(T){const son={},R=[];
 const haftaBasi=t=>{const [y,a,g]=String(t).split('-').map(Number),d=new Date(y,a-1,g);d.setDate(g-(d.getDay()+6)%7);return gun(d)};
 /* son n haftanın tuzak başına ortalama haftalık yakalaması */
 function tuzakHafta(R,bolum,bugun,n=8){const bas=haftaBasi(bugun),H=[];
- for(let i=n-1;i>=0;i--){const h=gunEkle(bas,-7*i),r=R.filter(x=>haftaBasi(x.tarih)===h&&(!bolum||kucukH(x.bolum)===kucukH(bolum))),o={hafta:h,adet:r.length};
+ for(let i=n-1;i>=0;i--){const h=gunEkle(bas,-7*i),r=R.filter(x=>haftaBasi(x.tarih)===h&&(!bolum||seraH(x.bolum)===seraH(bolum))),o={hafta:h,adet:r.length};
   for(const z of TZ)o[z]=r.length?yuvarla(r.reduce((a,x)=>a+x.hafta[z],0)/r.length):null;H.push(o)}
  return H}
 function tuzakUyari(H){const D=H.filter(h=>h.adet),U=[];if(D.length<2)return U;const [a,b]=D.slice(-2);
@@ -355,9 +365,28 @@ function yayilis(K,ad,bugun,g=7){const a=kucukH(ad),simdi={},once={},bas=gunEkle
  const sira=o=>[...new Set(Object.values(o).map(k=>k.sira))].sort((x,y)=>x-y),S=sira(simdi),O=sira(once);
  return{simdi,once,S,O,yeni:S.filter(s=>!O.includes(s)),gecti:O.filter(s=>!S.includes(s))}}
 /* hatırlatmalar: o={bugun,kontroller:[{id,tarih,bolum,tekrar,yazi}],seralar:[ad],defter:[{id,tur,ad,bolum,tarih,tekrar,silindi}],tuzak:[{bolum,tarih}],bakma,tuzakGun,takip} */
-function hatirlatmalar(o){const H=[],b=o.bugun,ayni=(x,y)=>kucukH(x)===kucukH(y);
+/* aynı ilaç mı: parantez, sayı ve EC, SC gibi türler dışında adın tamamına bakılır; EFDAL FULKİT ile EFDAL CİPAZ aynı değildir */
+const ilacAd=x=>{const a=kucukH(x).split('(')[0],t=a.replace(/[^\p{L}\p{N}]+/gu,' ').split(' ').filter(y=>y&&!/^\d/.test(y)&&!/^(g|gr|kg|l|lt|ml|cc|sc|sl|ec|wg|wp|sp|ew|od|fs|es|df|wdg|me|cs|se)$/.test(y));return t.join(' ')||a.trim()};
+/* son 21 günde atılmış, hasada kaç gün bekleneceği yazılmamış ilaçlar */
+const beklemeYok=(D,b)=>D.filter(u=>!u.silindi&&u.tur==='ilac'&&u.bekle==null&&u.tarih<=b&&gunFark(u.tarih,b)<=21);
+/* seralar (birleştirilen adlar takma içinde) ve kayıtlardaki adlardan: yazılan adı tek ada çevirir */
+function seraEsle(S,adlar){const m={};for(const s of S)if(!m[seraH(s.ad)])m[seraH(s.ad)]=s.ad;for(const s of S)for(const t of s.takma||[])m[seraH(t)]=s.ad;
+ for(const a of adlar){const k=seraH(a);if(k&&!m[k])m[k]=String(a).trim()}return x=>m[seraH(x)]||String(x||'').trim()}
+/* kaydın durumu ve başlığı. "Yanlış çıktı" denip doğrusu yazılmadıysa eski tahmin artık sorun sayılmaz */
+const bosYanlis=k=>k.geri?.durum==='yanlis'&&!k.geri.asil;
+const durumHesap=k=>!k.sonuc||bosYanlis(k)||!k.sonuc.uygun&&!k.geri?.asil?'q':k.geri?.durum==='yanlis'&&k.geri.asil?(/sağlıklı|sorun yok|bir şey yok/i.test(k.geri.asil)?'s':k.sonuc.saglikli||!k.sonuc.uygun||k.sonuc.aciliyet==='izle'?'g':k.sonuc.aciliyet==='bugun'?'b':'g'):k.sonuc.saglikli?'s':{bugun:'b',birkac_gun:'g',izle:'i'}[k.sonuc.aciliyet];
+const baslikHesap=k=>k.geri?.durum==='yanlis'&&k.geri.asil?k.geri.asil:bosYanlis(k)?'Tahmin yanlış çıktı':!k.sonuc.uygun?'Fotoğraf yetersiz':k.sonuc.saglikli?'Sağlıklı görünüyor':k.sonuc.olasi[0]?.ad||'Belirsiz';
+/* ilaç işe yaradı mı: yalnızca aynı sıranın önceki ve sonraki kontrolü karşılaştırılır. K: [{tarih,bolum,sira,yer,d,ad}] */
+function ilacEtki(u,K){const SV={s:0,i:1,g:2,b:3},m={};
+ for(const k of K)if(k.sira&&SV[k.d]!=null&&(!u.bolum||seraH(k.bolum)===seraH(u.bolum)))(m[seraH(k.bolum)+'|'+k.sira]=m[seraH(k.bolum)+'|'+k.sira]||[]).push(k);
+ const o={hasta:0,bakilan:0,iyi:0,ayni:0,kotu:0,baska:0};
+ for(const L of Object.values(m)){L.sort((a,b)=>a.tarih<b.tarih?1:a.tarih>b.tarih?-1:(b.zaman||0)-(a.zaman||0));
+  const once=L.find(k=>k.tarih<=u.tarih&&gunFark(k.tarih,u.tarih)<=14);if(!once||!SV[once.d])continue;o.hasta++;
+  const sonra=L.find(k=>k.tarih>u.tarih&&gunFark(u.tarih,k.tarih)<=21&&(!k.yer||!once.yer||k.yer===once.yer));if(!sonra)continue;o.bakilan++;
+  const a=SV[once.d],b=SV[sonra.d];if(!b)o.iyi++;else if(kucukH(sonra.ad)!==kucukH(once.ad))o.baska++;else if(b<a)o.iyi++;else if(b>a)o.kotu++;else o.ayni++}
+ return o}
+function hatirlatmalar(o){const H=[],b=o.bugun,ayni=(x,y)=>seraH(x)===seraH(y);
  for(const k of o.kontroller)if(k.tekrar&&k.tekrar<=b&&k.id!==o.takip)H.push({tur:'cek',anahtar:'cek'+k.id,id:k.id,bolum:k.bolum,metin:`${k.yer||'Bölüm yazılmamış'}: ${k.yazi}. Tekrar çekme zamanı geldi.`});
- const ilacAd=x=>kucukH(x).split(/[\s(]/)[0];
  for(const u of o.defter)if(!u.silindi&&u.tekrar>0){const t=gunEkle(u.tarih,u.tekrar),f=gunFark(b,t);if(f>1||f<-14)continue;
   if(o.defter.some(x=>!x.silindi&&x!==u&&x.tarih>u.tarih&&ayni(x.bolum,u.bolum)&&ilacAd(x.ad)===ilacAd(u.ad)))continue;
   H.push({tur:'ilac',anahtar:'ilac'+u.id+t,id:u.id,bolum:u.bolum,metin:`${u.bolum||'Bütün seralar'}: ${u.ad} ${f===1?'yarın tekrar atılacak':f===0?'bugün tekrar atılacak':`${-f} gün önce tekrar atılacaktı`} (${u.tekrar} gün arayla yazmıştın).`})}
@@ -366,7 +395,7 @@ function hatirlatmalar(o){const H=[],b=o.bugun,ayni=(x,y)=>kucukH(x)===kucukH(y)
   const z=son(o.tuzak,s);if(z){const n=gunFark(z,b);if(n>=o.tuzakGun)H.push({tur:'tuzak',anahtar:'tuzak'+kucukH(s)+b,bolum:s,metin:`${s} tuzakları ${n} gündür sayılmadı.`})}}
  const sira={ilac:0,cek:1,bak:2,tuzak:3};return H.sort((x,y)=>sira[x.tur]-sira[y.tur])}
 /* haftalık özet: o={bitis,kontroller:[{tarih,bolum,sira,ad,d}],tuzak:(tuzakNet çıktısı),defter:[...],seralar:[ad]} */
-function haftaOzet(o){const bit=o.bitis,bas=gunEkle(bit,-6),obas=gunEkle(bit,-13),oson=gunEkle(bit,-7),ic=(t,a,z)=>t>=a&&t<=z,ayni=(x,y)=>kucukH(x)===kucukH(y);
+function haftaOzet(o){const bit=o.bitis,bas=gunEkle(bit,-6),obas=gunEkle(bit,-13),oson=gunEkle(bit,-7),ic=(t,a,z)=>t>=a&&t<=z,ayni=(x,y)=>seraH(x)===seraH(y);
  const adlar=[...new Set([...o.seralar,...o.kontroller.map(k=>k.bolum),...o.tuzak.map(t=>t.bolum),...o.defter.filter(u=>!u.silindi&&ic(u.tarih,bas,bit)).map(u=>u.bolum)].map(x=>String(x||'')))];
  const tekil=[];for(const a of adlar)if(!tekil.some(x=>ayni(x,a)))tekil.push(a);
  const S=tekil.map(ad=>{const K=o.kontroller.filter(k=>ayni(k.bolum,ad)),bu=K.filter(k=>ic(k.tarih,bas,bit)),on=K.filter(k=>ic(k.tarih,obas,oson));
@@ -457,7 +486,7 @@ const havaYaz=L=>L.map(([d,t,id])=>`<p class="${d==='k'?'msg k':d==='m'?'msg':''
 const kodBul=x=>{if(BILGI.some(b=>b.id===x.zararli))return x.zararli;const a=kucukH(x.ad);return BILGI.find(b=>{const q=kucukH(b.ad).split(/ \(|, /)[0];return a.includes(q)||q.includes(a)&&a.length>4})?.id||''};
 const say=(s,al,us)=>{s=String(s).trim().replace(',','.');if(!s)return null;const n=Number(s);return isFinite(n)&&n>=al&&n<=us?n:NaN};
 
-let yer='',rt='a',defter=[],seralar=[],hsera='',hgun=0,utur='ilac',duzen=null,ukayit=null;
+let yer='',rt='a',defter=[],seralar=[],gizliSera=[],hsera='',hgun=0,utur='ilac',duzen=null,ukayit=null;
 let db=null,kayit=[],yerel=[],yuklendi=false,sorun='',fotolar=[],takip=null,acik=null,suz='',adet=40,ctl=null,mesgul=false,calisan=null;
 const cap=n=>{try{return window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
 const pDb=cap('db'),pAs=cap('assets'),pSa=cap('sample'),pDl=cap('downloads');
@@ -471,16 +500,20 @@ const ALAN=['bolum','sira','urun','not','isi','nem','islak'];
 const alanlar=()=>Object.fromEntries(ALAN.map(k=>[k,$('#i-'+k).value]));
 
 const tum=()=>[...yerel,...kayit], canli=()=>tum().filter(k=>!k.silindi), bul=id=>tum().find(k=>k.id===id);
-const baslik=k=>!k.sonuc?(calisan===k.id?'Bakılıyor…':'Sonuç bekliyor'):k.geri?.durum==='yanlis'&&k.geri.asil?k.geri.asil:!k.sonuc.uygun?'Fotoğraf yetersiz':k.sonuc.saglikli?'Sağlıklı görünüyor':k.sonuc.olasi[0]?.ad||'Belirsiz';
-const durum=k=>!k.sonuc||!k.sonuc.uygun&&!k.geri?.asil?'q':k.geri?.durum==='yanlis'&&k.geri.asil?(/sağlıklı|sorun yok|bir şey yok/i.test(k.geri.asil)?'s':k.sonuc.saglikli||!k.sonuc.uygun||k.sonuc.aciliyet==='izle'?'g':k.sonuc.aciliyet==='bugun'?'b':'g'):k.sonuc.saglikli?'s':{bugun:'b',birkac_gun:'g',izle:'i'}[k.sonuc.aciliyet];
+const baslik=k=>!k.sonuc?(calisan===k.id?'Bakılıyor…':'Sonuç bekliyor'):baslikHesap(k),durum=durumHesap;
+/* Claude aynı hastalığı bazen farklı adla yazar; harita ve özet rehberdeki tek adı kullanır */
+const sorunAd=k=>{if(!['i','g','b'].includes(durum(k)))return baslik(k);const x=k.geri?.durum==='yanlis'&&k.geri.asil?{ad:k.geri.asil}:k.sonuc.olasi[0],c=x&&kodBul(x);return BILGI.find(b=>b.id===c)?.ad||baslik(k)};
 const konum=k=>[k.bolum,k.sira?k.sira+'. sıra':'',YER[k.yer]].filter(Boolean).join(', ');
 const gercek=k=>!k.sonuc?'':k.geri?.durum==='yanlis'?k.geri.asil||'':k.geri?.durum==='dogru'&&k.sonuc.uygun?(k.sonuc.saglikli?'Sağlıklı':k.sonuc.olasi[0]?.ad||''):'';
 const islem=()=>defter.filter(u=>!u.silindi),hasat=u=>u.bekle!=null?gunEkle(u.tarih,u.bekle):null;
 const yasak=()=>{const m={};for(const u of islem()){const h=hasat(u);if(h&&h>gun()&&(!m[u.bolum]||hasat(m[u.bolum])<h))m[u.bolum]=u}return Object.values(m).sort((a,b)=>hasat(b)<hasat(a)?-1:1)};
+const beklemeYaz=u=>`<div class="yas"><span><b>${esc(u.bolum||'Bütün seralar')}</b>: ${gunKisa(u.tarih)} günü attığın ${esc(u.ad)} için hasada kaç gün bekleneceği yazılmadı. Etikete bakmadan hasat etme.</span><button type="button" data-duzelt="${esc(u.id)}">Günü yaz</button></div>`;
 const yasakYaz=u=>`<span><b>${esc(u.bolum||'Bütün seralar')}</b>: ${gunKisa(hasat(u))} gününden önce hasat etme (${esc(u.ad)}).</span>`;
-const adlar=()=>[...new Set([...seralar.map(s=>s.ad),...canli().map(k=>k.bolum)].filter(Boolean))];
-const ayniAd=x=>{x=String(x||'').trim();return adlar().find(a=>kucukH(a)===kucukH(x))||x};
-const seraOf=ad=>seralar.find(s=>kucukH(s.ad)===kucukH(ad));
+const tekAd=L=>{const g=new Set();return L.filter(a=>a&&!g.has(seraH(a))&&g.add(seraH(a)))};
+const tumAdlar=()=>tekAd([...seralar.map(s=>s.ad),...canli().map(k=>k.bolum)]),seraOf=ad=>seralar.find(s=>seraH(s.ad)===seraH(ad)),adlar=()=>tumAdlar().filter(a=>!seraOf(a)?.pasif);
+let esle=x=>String(x||'').trim();const ayniAd=x=>esle(x);
+/* kayıtlardaki sera adlarını ekranda tek ada çevirir; kaydın kendisi değişmez, bolumHam yazıldığı hâlidir */
+function seraDuzle(){const L=[...kayit,...yerel,...defter,...tuzaklar];for(const x of L)if(x.bolumHam===undefined)x.bolumHam=x.bolum||'';esle=seraEsle(seralar,L.map(x=>x.bolumHam));for(const x of L)x.bolum=esle(x.bolumHam)}
 /* dikim tarihinden önceki kayıtlar eski ürüne ait */
 const buUrun=k=>{const d=seraOf(k.bolum)?.dikim;return !d||gun(new Date(k.tarih))>=d};
 const etiket=k=>durum(k)==='q'?'<span class="et g">Tekrar bak</span>':durum(k)==='s'?'<span class="et">Sorun yok</span>':k.geri?.durum==='yanlis'&&k.geri.asil?'<span class="et g">Düzeltildi</span>':`<span class="et ${AC[k.sonuc.aciliyet][1]}">${AC[k.sonuc.aciliyet][0]}</span>`;
@@ -496,7 +529,7 @@ function fotoCiz(){const v=fotolar.length>0;$('#yaprak').hidden=v;$('#fotolar').
  const dolu=fotolar.length>=4;$('#b-cek').disabled=$('#b-galeri').disabled=dolu||mesgul;$('#b-cek').textContent=v?'Bir tane daha çek':'Fotoğraf çek';
  $('#ipucu').textContent=dolu?'4 fotoğraf hazır.':v?'Böcek küçükse Büyüt’e basıp üstüne dokun. Yaprağın altını da çekersen tahmin daha isabetli olur.':'Yaprağın üstünü ve altını çek. Böcek arıyorsan yaprağın altına iyice yaklaş.'}
 function yanCiz(){const b=adlar().slice(0,6),s=$('#i-bolum').value.trim();document.querySelectorAll('[data-yer]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.yer===yer));
- $('#c-bolum').innerHTML=b.map(x=>`<button type="button" data-bolum="${esc(x)}" aria-pressed="${x===s}">${esc(x)}</button>`).join('');
+ $('#c-bolum').innerHTML=b.map(x=>`<button type="button" data-bolum="${esc(x)}" aria-pressed="${seraH(x)===seraH(s)}">${esc(x)}</button>`).join('');
  hatCiz();
  const o=takip&&bul(takip);$('#takipmsg').hidden=!o;if(o)$('#takipmsg').textContent=`${gunYaz(o.tarih)} tarihli "${baslik(o)}" kaydıyla karşılaştırılacak. Aynı yaprağı ya da aynı bitkiyi çek.`}
 function liste(){const L=$('#liste'),c=canli(),s=tum().filter(k=>k.silindi);
@@ -529,16 +562,22 @@ function detay(){const k=bul(acik),D=$('#detay');if(!k){D.innerHTML='<p>Bu kayı
  <details class="sec" id="d-yer"${dAcik?' open':''}><summary>${k.bolum?'Yeri ve notu düzelt':'Sera, sıra ve not ekle'}</summary><div class="ekic"><div><label for="d-bolum">Hangi sera?</label><input id="d-bolum" maxlength="60" value="${esc(k.bolum||'')}" placeholder="Örn. 1. sera"></div><div class="konum"><div><label for="d-sira">Sıra no</label><input id="d-sira" inputmode="numeric" maxlength="3" value="${k.sira||''}"></div><div role="group" aria-label="Sıranın neresi?"><label>Sıranın neresi?</label><div class="chips" style="margin-top:0">${[['kapi','Kapı'],['orta','Orta'],['dip','Dip']].map(([y,t])=>`<button data-dyer="${y}" aria-pressed="${k.yer===y}">${t}</button>`).join('')}</div></div></div><div><label for="d-not">Not</label><textarea id="d-not" rows="2" maxlength="500">${esc(k.not||'')}</textarea></div><div><button class="ana" data-dkaydet>Kaydet</button></div></div></details>
  <div class="sec"><div class="row"><button data-ilacyaz>Deftere ilaç yaz</button>${r&&!bak?`<button data-yeniden="${esc(k.id)}" data-tur2="complex">Daha dikkatli baktır</button>`:''}${r?'<button data-kopya>Sonucu kopyala</button>':''}<button data-silk="${esc(k.id)}">Kaydı sil</button></div></div>`;
  const h=D.querySelector('[data-t="0"]');if(h)h.textContent='Hatırlatmayı kaldır'}
-function tazele(){yanCiz();yarinCiz();if(!$('#v-tuzak').hidden){tuzakForm();tuzakListe()}if(!$('#v-ozet').hidden)ozetCiz();if(!$('#v-kayitlar').hidden)liste();if(!$('#v-detay').hidden&&!document.activeElement?.matches('#detay input,#detay textarea'))detay();if(!$('#v-harita').hidden)harita();if(!$('#v-defter').hidden)defterCiz()}
+function tazele(){seraDuzle();yanCiz();yarinCiz();if(!$('#v-tuzak').hidden){tuzakForm();tuzakListe()}if(!$('#v-ozet').hidden)ozetCiz();if(!$('#v-kayitlar').hidden)liste();if(!$('#v-detay').hidden&&!document.activeElement?.matches('#detay input,#detay textarea'))detay();if(!$('#v-harita').hidden)harita();if(!$('#v-defter').hidden)defterCiz()}
 
 /* sera haritası: her hücrede o yerin seçilen tarihteki en son kaydı */
-function harita(){const A=adlar(),H=$('#harita');if(!A.length){H.innerHTML='<p>Haritayı açmak için aşağıya sera adını ve sıra sayısını yaz. Kontrol yaparken sıra numarasını da yazarsan sonuç haritaya kendiliğinden düşer.</p>';return}
+function seraAlt(){const P=seralar.filter(s=>s.pasif),x=hsera&&seraOf(hsera),D=hsera?adlar().filter(a=>seraH(a)!==seraH(hsera)):[];
+ return (hsera?`<div class="row"><button data-seraduz>${esc(hsera)} bilgilerini düzenle</button>${D.length?`<button data-sbirles aria-expanded="${birles}">Başka serayla birleştir</button>`:''}<button data-spasif="1">Artık izleme</button></div>
+ ${birles&&D.length?`<div class="kut"><p><b>${esc(hsera)}</b> hangi seranın yanlış ya da farklı yazılmış adı? Kayıtları seçtiğin seranın altında görünür. Kayıt silinmez, sonra ayırabilirsin.</p><div class="row">${D.map(a=>`<button data-sbirlesle="${esc(a)}">${esc(a)}</button>`).join('')}</div></div>`:''}
+ ${x?.takma.length?`<div class="kut"><p>${esc(hsera)} ile birleştirilen adlar:</p><div class="row">${x.takma.map(t=>`<button data-sayir="${esc(t)}">${esc(t)}: ayır</button>`).join('')}</div></div>`:''}`:'')+
+ (P.length?`<div class="kut"><p>İzlenmeyen seralar. Kayıtları duruyor, hatırlatma gelmez.</p><div class="row">${P.map(s=>`<button data-sizle="${esc(s.ad)}">${esc(s.ad)}: yeniden izle</button>`).join('')}</div></div>`:'')}
+let birles=false;
+function harita(){const A=adlar(),H=$('#harita');if(!A.length){hsera='';H.innerHTML='<p>Haritayı açmak için aşağıya sera adını ve sıra sayısını yaz. Kontrol yaparken sıra numarasını da yazarsan sonuç haritaya kendiliğinden düşer.</p>'+seraAlt();return}
  if(!A.includes(hsera))hsera=A.find(a=>canli().some(k=>k.bolum===a&&k.sira))||A[0];
- const sinir=Date.now()-hgun*864e5,K=canli().filter(k=>kucukH(k.bolum)===kucukH(hsera)&&buUrun(k)),L=K.filter(k=>k.sira&&k.tarih<=sinir),ayar=seraOf(hsera),yas=ayar?.dikim?gunFark(ayar.dikim,gun()):null;
+ const sinir=Date.now()-hgun*864e5,K=canli().filter(k=>seraH(k.bolum)===seraH(hsera)&&buUrun(k)),L=K.filter(k=>k.sira&&k.tarih<=sinir),ayar=seraOf(hsera),yas=ayar?.dikim?gunFark(ayar.dikim,gun()):null;
  const n=Math.min(200,Math.max(ayar?.sira||0,...K.map(k=>k.sira||0))),hucre={};
  for(const k of [...L].sort((a,b)=>a.tarih-b.tarih))for(const y of k.yer?[k.yer]:Object.keys(YER))hucre[y+k.sira]=k;
  /* "Ne çıktı?": son 4 haftada bu serada görülen sorunlar; birine basınca yayılışı gösterilir */
- const sorunlu=K.filter(k=>k.sira&&['i','g','b'].includes(durum(k))).map(k=>({tarih:gun(new Date(k.tarih)),sira:k.sira,yer:k.yer,ad:baslik(k),id:k.id}));
+ const sorunlu=K.filter(k=>k.sira&&['i','g','b'].includes(durum(k))).map(k=>({tarih:gun(new Date(k.tarih)),sira:k.sira,yer:k.yer,ad:sorunAd(k),id:k.id}));
  const P=[...new Set(sorunlu.filter(k=>k.tarih>=gunEkle(gun(),-27)).map(k=>k.ad))].slice(0,8);if(hprob&&!P.includes(hprob))hprob='';
  const Y=hprob?yayilis(sorunlu,hprob,gun()):null,TS=tuzakSira(hsera),tmax=Math.max(1,...Object.values(TS));
  const kaydir=H.querySelector('.iz')?.scrollLeft||0,hasta=[...new Set(Object.values(hucre))].filter(k=>['i','g','b'].includes(durum(k))).sort((a,b)=>a.sira-b.sira),yok=K.filter(k=>!k.sira).length;
@@ -554,20 +593,25 @@ function harita(){const A=adlar(),H=$('#harita');if(!A.length){H.innerHTML='<p>H
  <div class="acik">${Y?`<span><i class="y-s">+</i>Bu hafta yeni çıktı</span><span><i class="y-s">!!</i>Son 7 günde var</span><span><i class="y-o">•</i>8-14 gün önce vardı</span>`:Object.entries(DUR).map(([d,t])=>`<span><i class="d-${d}">${ISR[d]}</i>${t}</span>`).join('')}${tuzakSatir?'<span><i class="tz3"></i>Tuzakta çok böcek</span>':''}</div>
  <p class="soft">Dolu kutuya basınca kaydı açılır, boş kutuya basınca orası için yeni kontrol başlar.${tuzakSatir?' Tuzak satırı, o sıranın yanındaki tuzakta son iki haftada sayılan beyazsinek ve thripsin haftalık toplamıdır.':''}</p>
  ${Y?'':`<div><h3 style="margin-bottom:8px">${hgun?hgun+' gün önce sorunlu yerler':'Sorunlu yerler'}</h3>${hasta.length?`<ul class="lis">${hasta.map(k=>`<li><button class="kay" data-ac="${esc(k.id)}">${kucuk(k)}<span><b>${k.sira}. sıra${k.yer?', '+YER[k.yer]:''}</b><br><span class="soft">${esc(baslik(k))} · ${gunYaz(k.tarih)}</span></span>${etiket(k)}</button></li>`).join('')}</ul>`:'<p class="soft">Bu tarihte sorunlu görünen kayıt yok. Boş kutular kontrol edilmemiş demektir.</p>'}</div>`}`:`<p>${esc(hsera)} için sıra sayısı yazılmamış. Aşağıdan ekle.</p>`}
- ${yok?`<p class="soft">Sıra numarası yazılmamış ${yok} kayıt haritada görünmez. Kaydı açıp sırasını ekleyebilirsin.</p>`:''}<div><button data-seraduz>${esc(hsera)} bilgilerini düzenle</button></div>`;const z=H.querySelector('.iz');if(z)z.scrollLeft=kaydir}
-const tuzakSira=s=>{const m={},b=gunEkle(gun(),-13);for(const t of tuzakNet(tuzaklar.filter(t=>!t.silindi)))if(t.sira&&t.sira<=200&&kucukH(t.bolum)===kucukH(s)&&t.tarih>=b)m[t.sira]=Math.round(t.hafta.beyazsinek+t.hafta.thrips);return m};
+ ${yok?`<p class="soft">Sıra numarası yazılmamış ${yok} kayıt haritada görünmez. Kaydı açıp sırasını ekleyebilirsin.</p>`:''}${seraAlt()}`;const z=H.querySelector('.iz');if(z)z.scrollLeft=kaydir}
+const tuzakSira=s=>{const m={},son={},b=gunEkle(gun(),-13);for(const t of tuzakNet(tuzaklar.filter(t=>!t.silindi)))if(t.sira&&t.sira<=200&&seraH(t.bolum)===seraH(s)&&t.tarih>=b)son[tuzakAnahtar(t)]=t;for(const t of Object.values(son))m[t.sira]=Math.max(m[t.sira]||0,Math.round(t.hafta.beyazsinek+t.hafta.thrips));return m};
 async function seraKaydet(){const h=$('#s-hata'),ad=$('#s-ad').value.trim(),n=Number($('#s-sira').value.trim());h.hidden=true;const de=m=>{h.textContent=m;h.hidden=false};
  if(!ad)return de('Sera adını yaz.');if(!Number.isInteger(n)||n<1||n>200)return de('Sıra sayısını 1 ile 200 arasında yaz.');const dk=$('#s-dikim').value;if(dk&&dk>gun())return de('Dikim tarihi bugünden ileri olamaz.');if(!db)return de('Kayıtlara şu an ulaşılamıyor.');
- const v=seralar.find(s=>kucukH(s.ad)===kucukH(ad));try{v?await db.doc('seralar/'+v.id).update({sira:n,dikim:dk||null}):await db.collection('seralar').doc().set({ad:adlar().find(a=>kucukH(a)===kucukH(ad))||ad,sira:n,dikim:dk||null});hsera=v?.ad||adlar().find(a=>kucukH(a)===kucukH(ad))||ad;$('#s-ad').value=$('#s-sira').value=$('#s-dikim').value='';$('#s-bas').textContent='Sera ekle';tost('Sera kaydedildi');harita()}catch(e){de(yazHata(e))}}
+ const a=ayniAd(ad),d={sira:n,dikim:dk||null,pasif:false};try{await seraYaz(a,d);hsera=a;$('#s-ad').value=$('#s-sira').value=$('#s-dikim').value='';$('#s-bas').textContent='Sera ekle';tost('Sera kaydedildi');harita()}catch(e){de(yazHata(e))}}
+async function seraYaz(ad,d){if(!db)throw{code:'yok'};const v=seraOf(ad);v?await db.doc('seralar/'+v.id).update(d):await db.collection('seralar').doc().set({ad,sira:0,dikim:null,takma:[],pasif:false,...d})}
+async function seraPasif(ad,p){try{await seraYaz(ad,{pasif:p});birles=false;tost(p?`${ad} artık hatırlatılmaz, kayıtları duruyor.`:`${ad} yeniden izleniyor.`,p?()=>seraPasif(ad,false):null)}catch(e){tost(yazHata(e))}}
+/* birleştirme yalnızca adı eşler: x, y'nin takma adı olur. Kayıtlar olduğu gibi kalır, o yüzden geri alınabilir */
+async function seraBirlestir(x,y){const a=seraOf(x),b=seraOf(y);try{await seraYaz(y,{takma:tekAd([...(b?.takma||[]),x,...(a?.takma||[])]),...(!b?.sira&&a?.sira?{sira:a.sira}:{}),...(!b?.dikim&&a?.dikim?{dikim:a.dikim}:{})});if(a)await db.doc('seralar/'+a.id).update({birlesti:y});birles=false;hsera=y;harita();tost(`${x} kayıtları ${y} altında.`,()=>seraAyir(y,x))}catch(e){tost(yazHata(e))}}
+async function seraAyir(y,x){const b=seraOf(y),g=gizliSera.find(s=>seraH(s.ad)===seraH(x)),cik=new Set([x,...(g?.takma||[])].map(seraH));try{await seraYaz(y,{takma:(b?.takma||[]).filter(t=>!cik.has(seraH(t)))});if(g)await db.doc('seralar/'+g.id).update({birlesti:null});tost(`${x} ayrıldı.`)}catch(e){tost(yazHata(e))}}
 
 /* ilaç defteri */
 function ilacForm(){durumCiz();document.querySelectorAll('[data-tur]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tur===utur));$('#u-bas').textContent=duzen?'Kaydı düzelt':'Yeni kayıt';$('#u-kaydet').textContent=duzen?'Düzeltmeyi kaydet':'Deftere yaz';$('#u-vazgec').hidden=!duzen;
- const s=$('#u-bolum').value.trim();$('#c-ubolum').innerHTML=adlar().slice(0,6).map(a=>`<button type="button" data-ubolum="${esc(a)}" aria-pressed="${a===s}">${esc(a)}</button>`).join('')}
+ const s=$('#u-bolum').value.trim();$('#c-ubolum').innerHTML=adlar().slice(0,6).map(a=>`<button type="button" data-ubolum="${esc(a)}" aria-pressed="${seraH(a)===seraH(s)}">${esc(a)}</button>`).join('')}
 function ilacBos(){for(const a of UAL)$('#u-'+a).value='';utur='ilac';duzen=ukayit=null;$('#u-hata').hidden=true;ilacForm();taslakYaz()}
-function defterCiz(){ilacForm();const Y=yasak(),I=islem(),S=defter.filter(u=>u.silindi);
- $('#yasak').innerHTML=Y.length?Y.map(u=>`<div class="yas">${yasakYaz(u)}</div>`).join(''):I.length?'<p class="soft">Yazdığın gün sayılarına göre bekleme süresi devam eden kayıt yok.</p>':'';
+function defterCiz(){ilacForm();const Y=yasak(),I=islem(),N=beklemeYok(I,gun()),S=defter.filter(u=>u.silindi);
+ $('#yasak').innerHTML=Y.length||N.length?Y.map(u=>`<div class="yas">${yasakYaz(u)}</div>`).join('')+N.map(beklemeYaz).join(''):I.length?'<p class="soft">Yazdığın gün sayılarına göre bekleme süresi devam eden kayıt yok.</p>':'';
  $('#defter').innerHTML=!I.length?'<p class="soft">Defter boş. İlk ilacı yazınca hasada ne zaman girebileceğin burada görünür.</p>':`<h3 style="margin-bottom:8px">Kayıtlar</h3>${I.map(u=>{const h=hasat(u);return `<div class="sil"><span><b>${esc(u.ad)}</b><br><span class="soft">${esc([TUR[u.tur]||'',u.bolum||'Bütün seralar',gunKisa(u.tarih)].filter(Boolean).join(' · '))}</span>${u.not?`<br><span class="soft">${esc(u.not)}</span>`:''}${h?`<br>${h>gun()?'Hasat':'Hasat açıldı'}: ${gunKisa(h)}`:u.tur==='ilac'?'<br><span class="et g">Bekleme süresi yazılmadı, etikete bak</span>':''}${u.tekrar?`<br>Tekrar: ${gunKisa(gunEkle(u.tarih,u.tekrar))}`:''}${yasakti(u)?'<br><span class="et b">Yasaklı etken madde</span>':''}${etkiSoz(u)}</span><span class="row"><button data-duzelt="${esc(u.id)}">Düzelt</button><button data-usil="${esc(u.id)}">Sil</button></span></div>`}).join('')}`;
- if(S.length)$('#defter').innerHTML+=`<details><summary>Silinen kayıtlar (${S.length})</summary>${S.map(u=>`<div class="sil"><span>${esc(u.ad)}<br><small class="soft">${gunKisa(u.tarih)}</small></span><button data-ugeri="${esc(u.id)}">Geri getir</button></div>`).join('')}</details>`}
+ if(S.length)$('#defter').innerHTML+=`<details><summary>Silinen kayıtlar (${S.length})</summary>${S.map(u=>`<div class="sil"><span>${esc(u.ad)}<br><small class="soft">${gunKisa(u.tarih)}</small></span><span class="row"><button data-ugeri="${esc(u.id)}">Geri getir</button><button data-uyok="${esc(u.id)}">Kalıcı sil</button></span></div>`).join('')}</details>`}
 let uyaz=false;
 async function ilacKaydet(){if(uyaz)return;const h=$('#u-hata'),a=ilacAlan(),de=m=>{h.textContent=m;h.hidden=false};h.hidden=true;const t=a.tarih||gun(),b=a.bekle.trim();
  if(!a.ad.trim())return de('Ne attığını yaz.');if(!/^\d{4}-\d\d-\d\d$/.test(t)||t>gun())return de('Tarih bugünden ileri olamaz.');if(b&&!/^\d{1,3}$/.test(b))return de('Gün sayısını yalnızca rakamla yaz. Bilmiyorsan boş bırak.');const tk=a.tekrar.trim();if(tk&&(!/^\d{1,2}$/.test(tk)||+tk<1||+tk>60))return de('Tekrar gününü 1 ile 60 arasında rakamla yaz ya da boş bırak.');if(!db)return de('Kayıtlara şu an ulaşılamıyor. Yazdıkların burada duruyor.');
@@ -667,7 +711,19 @@ const GUBREOLUR=['Hidrogen peroxide','Phosphoric acid','Folic acid','Amino acide
 const FORM=/^(\d+|g|gr|kg|l|lt|ml|cc|sc|sl|ec|wg|wp|sp|ew|od|fs|es|df|wdg|me|cs|se)$/;
 const parca=x=>String(x||'').toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f'’]/g,'').replace(/(\d)([a-z])/g,'$1 $2').split(/[^a-z0-9]+/).filter(Boolean);
 const ses=t=>{t=t.replace(/ph/g,'f').replace(/th/g,'t').replace(/ch/g,'k').replace(/c(?=[eiy])/g,'s').replace(/[cq]/g,'k').replace(/x/g,'ks').replace(/y/g,'i').replace(/w/g,'v');if(t.length>4)t=t.replace(/(.)\1+/g,'$1');return t.length>3?t.replace(/e$/,''):t};
-const anahtar=x=>{const h=parca(x),t=h.filter(y=>!FORM.test(y)).map(ses);return{tam:h.map(ses).join(''),oz:t.join(''),t}};
+const anahtar=x=>{const h=parca(x),t=h.filter(y=>!FORM.test(y)).map(ses);return{tam:h.map(ses).join(''),oz:t.join(''),t,ham:String(x||'')}};
+/* oran: "25 g/l", "%20", "500 g/kg" (= %50). Yüzde ile g/l birbirine çevrilmez, "bilinmiyor" döner */
+const oranCoz=x=>{x=String(x||'').toLocaleLowerCase('tr').replace(/,/g,'.');const O=[];for(const m of x.matchAll(/%\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*%/g))O.push({n:+(m[1]||m[2]),b:'%'});for(const m of x.matchAll(/(\d+(?:\.\d+)?)\s*(?:gr|gram|g)\s*\/\s*(kg|lt|litre|l)/g))O.push(m[2]==='kg'?{n:+m[1]/10,b:'%'}:{n:+m[1],b:'l'});return O};
+function oranUy(a,b){const C=oranCoz(a).flatMap(x=>oranCoz(b).filter(y=>y.b===x.b).map(y=>Math.abs(x.n-y.n)<=y.n*.03));return!C.length?'bilinmiyor':C.some(Boolean)?'ayni':'farkli'}
+const sayilar=x=>(String(x).replace(/,/g,'.').match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+const turler=x=>parca(x).filter(y=>/^(sc|sl|ec|wg|wp|sp|ew|od|fs|es|df|wdg|me|cs|se)$/.test(y)).map(y=>y==='df'||y==='wdg'?'wg':y);
+/* yazılan ad kayıttaki ürünle aynı mı? DECİS 100 EC, DECİS 2,5 EC değildir; QUADRİS TOP da QUADRİS değildir. Boş: fark yok */
+function adFark(urun,x){const ham=String(x||'').replace(/\([^)]*(\)|$)/g,' ').replace(/\d+(?:[.,]\d+)?\s*(?:ml|cc|gr|kg|lt|litre)(?![\p{L}/])/giu,' '),R=KABAK.filter(r=>r.u.includes(urun)),P=parca(urun).filter(y=>!FORM.test(y)).map(ses),W=parca(ham).filter(y=>!FORM.test(y)).map(ses);
+ const E=R.flatMap(r=>r.et.flatMap(e=>[e[1],...(TAKMA[e[1]]||[])])).flatMap(parca).map(ses);
+ if(!P.join('').startsWith(W.join(''))&&W.some(w=>!P.some(q=>q.startsWith(w))&&!E.includes(w)&&!/^(ilasi|ilas|ilaki|ilak|ve|ile)$/.test(w)))return'adı';
+ const izin=[...sayilar(urun),...R.flatMap(r=>{const n=r.et.map(e=>sayilar(e[0])[0]);return[...n,n.reduce((a,b)=>a+b,0)].flatMap(v=>[v,v/10,v*10])})];
+ if(sayilar(ham).some(n=>!izin.some(v=>Math.abs(v-n)<=v*.03)))return'oranı';
+ const a=turler(ham),b=turler(urun);return a.length&&b.length&&!a.some(y=>b.includes(y))?'türü':''}
 const ETKEN=[...new Set(KABAK.flatMap(r=>r.et.map(e=>e[1])))];
 const ADLAR=[...YASAK.map(y=>({t:'y',ad:y.ad,y,ek:[y.ad.replace(/\s*\(.*/,''),...[...y.ad.matchAll(/\((?:Aka )?([^()]+)\)/g)].map(m=>m[1])]})),...ETKEN.map(ad=>({t:'e',ad,ek:[ad]})),...RECETE.filter(a=>!ETKEN.includes(a)).map(ad=>({t:'r',ad,ek:[ad]})),...[...new Set(KABAK.flatMap(r=>r.u))].map(ad=>({t:'u',ad,ek:[ad]}))].map(a=>({...a,k:[...a.ek,...(TAKMA[a.ad]||[])].map(anahtar)}));
 function puan(k,q){if(q.tam===k.tam||q.oz.length>1&&q.oz===k.oz)return 0;if(q.oz.length>1&&(k.oz.startsWith(q.oz)||k.tam.startsWith(q.tam)))return 1;
@@ -676,6 +732,7 @@ function ara(x){const q=anahtar(x);if(q.tam.length<2)return[];const L=ADLAR.map(
  return L.filter(a=>!(tam&&a.p===3)).sort((a,b)=>a.p-b.p||'yeru'.indexOf(a.t)-'yeru'.indexOf(b.t)||a.ad.localeCompare(b.ad,'tr'))}
 function uzak(a,b){let o=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const n=[i];for(let j=1;j<=b.length;j++)n[j]=Math.min(o[j]+1,n[j-1]+1,o[j-1]+(a[i-1]!==b[j-1]));o=n}return o[b.length]}
 const oneri=x=>{const q=anahtar(x).oz;return q.length<4?[]:ADLAR.map(a=>[Math.min(...a.k.map(k=>uzak(q,k.oz))),a.ek[0]]).filter(a=>a[0]<=(q.length>6?2:1)).sort((a,b)=>a[0]-b[0]).slice(0,3).map(a=>a[1])};
+const AYU=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],listeGun=()=>{const [y,a,g]=LISTE.split('-').map(Number);return`${g} ${AYU[a-1]} ${y}`};
 const gunTam=t=>{const [y,a,g]=t.split('-').map(Number);return a?`${g} ${AY[a-1]} ${y}`:String(y)};
 const bitti=(y,t=gun())=>y.bit.length<10||t>y.bit;
 const gunSoz=(g,u)=>u&&GUNFARK[u]?GUNFARK[u]+' gün':!g?'kayıtta yazmıyor, etikete bak':g.includes(',')?u?g.split(',').pop()+' gün':`ürüne göre ${g.replace(',',' ya da ')} gün`:g+' gün';
@@ -693,7 +750,8 @@ function yasakKart(a,q){const y=a.y,b=bitti(y),kq=benzer(a,q);
 function kart2(a,q){if(a.t==='y')return yasakKart(a,q);
  if(a.t==='r')return `<article class="ilc g"><h3>${esc(a.ad)}</h3><span class="et g">Reçeteli</span><p>Reçetesiz satılmaz. Kabak için ruhsatlı ilaçlar arasında yok, kabakta kullanma.</p></article>`;
  const R=KABAK.filter(r=>a.t==='u'?r.u.includes(a.ad):r.et.some(e=>e[1]===a.ad));
- const bz=a.t==='e'&&a.k&&benzer(a,q);
+ const bz=a.t==='e'&&a.k&&benzer(a,q),fk=a.t==='u'&&q.ham?adFark(a.ad,q.ham):'';
+ if(fk)return `<article class="ilc g"><h3>${esc(a.ad)}</h3><span class="et g">Benzer ad kabakta kayıtlı</span><p>Senin yazdığın ilacın ${fk} bundan farklı. Yazdığın ilacın kabakta ruhsatlı olduğunu göstermez, etiketteki etken maddeyi ve oranı karşılaştır.</p>${R.map(r=>satir(r,a.ad)).join('')}</article>`;
  return `<article class="ilc"><h3>${esc(a.ad)}</h3><span class="et${bz?' g':''}">${bz?'Benzer ad kabakta ruhsatlı':'Kabakta ruhsatlı'}</span>${a.t==='e'?`<p>${bz?`Kayıtta “${esc(a.ad)}” yazıyor, etiketindeki ad birebir aynı olmalı. `:''}Yalnızca aşağıdaki karışım ve oranlarla kayıtlı.</p>`:''}${R.map(r=>satir(r,a.t==='u'?a.ad:null)).join('')}</article>`}
 let isek='defter',sk='kabak',acHed='';
 function ilacSekme(){document.querySelectorAll('[data-isek]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.isek===isek));$('#i-defter').hidden=isek!=='defter';$('#i-sorgu').hidden=isek!=='sorgu';if(isek==='sorgu')sorguCiz()}
@@ -744,25 +802,30 @@ function bak(e){let S=[];for(const x of[e.yazan,e.iso]){if(!x)continue;const q=a
    if(bz&&a.t==='e'&&a.p===1&&a.k.some(k=>q.t.every((t,i)=>t===k.t[i])&&!k.t.slice(q.t.length).some(t=>SONEK.test(t)||ONEK.test(t))))bz=false;return[{a,q,bz}]});
   if(B.some(b=>!b.bz))return B;if(!S.length)S=B}return S}
 function etiketKarar(r){const E=r.etken.map(e=>{const B=bak(e),bul=(t,z)=>B.find(b=>b.a.t===t&&b.bz===z),kb=bul('e',false);return{e,ad:e.yazan||e.iso,y:bul('y',false),yb:kb?null:bul('y',true),kb,on:B.some(b=>!b.bz)||bul('y',true)?[]:oneri(e.yazan||e.iso),rc:B.some(b=>!b.bz&&RECETE.includes(b.a.ad))}});
- const ad=[...new Set(E.map(x=>x.kb?.a.ad))],R=ad.length&&ad.every(Boolean)?KABAK.filter(k=>k.et.length===ad.length&&k.et.every(x=>ad.includes(x[1]))):[],U=r.urun?ara(r.urun).filter(a=>a.t==='u'&&(a.p===0||a.p===3)):[],RU=R.flatMap(k=>U.filter(a=>k.u.includes(a.ad)).map(a=>[k,a.ad])),yas=E.filter(x=>x.y&&bitti(x.y.a.y)),bit=E.filter(x=>x.y&&!bitti(x.y.a.y)),L=x=>x.map(y=>y.ad).join(', '),rc=E.some(x=>x.rc)?' Reçeteyle satılır.':'';
+ const ad=[...new Set(E.map(x=>x.kb?.a.ad))],R=ad.length&&ad.every(Boolean)?KABAK.filter(k=>k.et.length===ad.length&&k.et.every(x=>ad.includes(x[1]))):[],UT=r.urun?ara(r.urun).filter(a=>a.t==='u'&&(a.p===0||a.p===3)):[],U=UT.filter(a=>!adFark(a.ad,r.urun)),
+ /* etiketteki oran kayıttakiyle aynı mı */
+ orn=k=>{const u=k.et.map(([o,ad])=>oranUy(E.find(x=>x.kb.a.ad===ad).e.oran,o));return u.includes('farkli')?'farkli':u.every(x=>x==='ayni')?'ayni':'bilinmiyor'},RT=R.filter(k=>orn(k)!=='farkli'),
+ RU=RT.flatMap(k=>U.filter(a=>k.u.includes(a.ad)).map(a=>[k,a.ad])),kesin=RU.filter(([k,ad])=>orn(k)==='ayni'||anahtar(ad).tam===anahtar(r.urun).tam),gubre=r.tur==='gubre',yas=E.filter(x=>x.y&&bitti(x.y.a.y)&&!(gubre&&GUBREOLUR.includes(x.y.a.ad))),bit=E.filter(x=>x.y&&!bitti(x.y.a.y)),L=x=>x.map(y=>y.ad).join(', '),rc=E.some(x=>x.rc)?' Reçeteyle satılır.':'';
  let c='g',b,m;
- if(r.tur==='gubre'){b='Bu bir gübre etiketi gibi görünüyor';m='Buradaki yasaklı ve ruhsatlı listeleri ilaçlar içindir, gübreyi göstermez.'}
+ if(gubre&&!yas.length){b='Bu bir gübre etiketi gibi görünüyor';m='Buradaki yasaklı ve ruhsatlı listeleri ilaçlar içindir, gübreyi göstermez.'}
  else if(!E.length&&U.length){b='Etken maddeyi okuyamadım, ilacın adı listede var';m='Aşağıdaki etken madde Bakanlık kaydından geldi. Etikettekiyle aynı mı, karşılaştır.'}
  else if(!E.length){b=r.tur==='baska'?'İlaç etiketi göremedim':'Etken maddeyi okuyamadım';m='“Aktif madde” ya da “etken madde” yazan yeri yakından, düz ve aydınlıkta yeniden çek.'}
  else if(yas.length){c='k';b='Yasaklı, bu ilacı atma';m=`Etikette yasaklı etken madde var: ${L(yas)}.`}
  else if(bit.length){b='Yasaklanıyor';m=`Etikette kullanımı yakında bitecek etken madde var: ${L(bit)}.`}
  else if(E.some(x=>x.yb)){b='Adı yasaklı bir maddeye benziyor';m='Kesin söyleyemiyorum. İlacı atmadan önce etiketi ilçe tarım müdürlüğüne göster.'}
- else if(RU.length){c='';b='Kabakta ruhsatlı';m='İlacın adı ve etken maddesi Bakanlığın kabak kayıtlarında var.'+(RU.some(([k])=>k.sera)?'':' Kayıtta sera yazmıyor. Serada atmadan önce etikete bak ya da ziraat mühendisine sor.')+rc}
- else if(R.length){b='Etken maddesi kabakta kayıtlı, ilacın adı değil';m=`${r.urun?'Bu ilacın adını kabak kayıtlarında bulamadım.':'İlacın adını okuyamadım.'} Aynı maddeyi içeren her ilaç kabakta ruhsatlı değildir. Etikette “kabak” yazmıyorsa kabakta kullanma.${rc}`}
+ else if(kesin.length){c='';b='Kabakta ruhsatlı';m='İlacın adı ve etken maddesi Bakanlığın kabak kayıtlarında var.'+(kesin.some(([k])=>k.sera)?'':' Kayıtta sera yazmıyor. Serada atmadan önce etikete bak ya da ziraat mühendisine sor.')+rc}
+ else if(RU.length){b='Adı ve etken maddesi kayıtlı, oranı belli değil';m='Etiketteki oranı aşağıdaki kayıtla karşılaştır. Aynı değilse bu ilacı kabakta ruhsatlı sayma.'+rc}
+ else if(R.length&&!RT.length){b='Etken maddesi kayıtlı ama oranı farklı';m=`Etikette ${E.map(x=>[x.ad,x.e.oran].filter(Boolean).join(' ')).join(' + ')} yazıyor, kabak kayıtlarında bu oran yok. Bu ilacı kabakta ruhsatlı sayma, ziraat mühendisine sor.${rc}`}
+ else if(R.length){b='Etken maddesi kabakta kayıtlı, ilacın adı değil';m=`${UT.length?`Kayıtta “${UT[0].ad}” var ama etiketteki ad bundan farklı.`:r.urun?'Bu ilacın adını kabak kayıtlarında bulamadım.':'İlacın adını okuyamadım.'} Aynı maddeyi içeren her ilaç kabakta ruhsatlı değildir. Etikette “kabak” yazmıyorsa kabakta kullanma.${rc}`}
  else if(E.some(x=>x.on.length)){b='Etken madde adından emin değilim';m='Okuduğum ad, listelerdeki bir ada çok benziyor. Etiketteki adı aşağıdan seç ya da daha yakından yeniden çek.'}
  else if(!r.net){b='Yazıyı net okuyamadım';m='Okuduğum adı listelerde bulamadım, yanlış okumuş olabilirim. Etken maddenin yazdığı yeri daha yakından çek.'}
  else{b='Kabak için kaydını bulamadım';m=`Yasaklı listede de yok ama bu, kabakta serbest demek değildir. Etikette “kabak” yazmıyorsa kullanma, ziraat mühendisine sor.${rc}`}
- return{E,R,U,RU,c,b,m}}
+ return{E,R,U,RU,c,b,m,gub:gubre&&!yas.length}}
 function etiketCiz(){const D=$('#etiket'),r=etk?.r;D.hidden=!etk;$('#e-bas').hidden=!!etk;$('#s-blok').hidden=!!etk;if(!etk){D.innerHTML='';return}
  const fo=etk.foto.length?`<div class="efo">${etk.foto.map((f,i)=>`<img src="${f.url}" alt="${i+1}. etiket fotoğrafı">`).join('')}</div>`:'',son=`<div class="row"><button data-etcek>Başka etiket çek</button><button data-etkapat>Adıyla ara</button></div>`;
  if(etk.bak){D.innerHTML=`${fo}<p class="msg" role="status">${esc(etk.bak)}</p><div><button data-etdur>Durdur</button></div>`;return}
  if(etk.hata){D.innerHTML=`${fo}<p class="msg k" role="alert">${esc(etk.hata)}</p><div class="row">${etk.foto.length?'<button class="ana" data-ettekrar="default">Tekrar oku</button>':''}</div>${son}`;return}
- const k=etiketKarar(r),gub=r.tur==='gubre',kart=[];
+ const k=etiketKarar(r),gub=k.gub,kart=[];
  if(!gub){for(const x of k.E){if(x.y)kart.push(yasakKart({...x.y.a,p:0},x.y.q));else if(x.yb)kart.push(yasakKart(x.yb.a,x.yb.q))}
   if(!k.E.length)kart.push(...k.U.slice(0,2).map(a=>kart2(a,{t:[]})));else if(k.RU.length)kart.push(`<article class="ilc"><h3>${esc(k.RU[0][1])}</h3>${k.RU.map(([a,u])=>satir(a,u)).join('')}</article>`);
   else if(k.R.length)kart.push(`<article class="ilc"><h3>Bakanlığın kabak kayıtları</h3><p>Etiketindeki oran ve ilaç adı bunlardan biriyle aynı mı, bak.</p>${k.R.map(a=>satir(a,null)).join('')}</article>`)}
@@ -775,9 +838,13 @@ function etiketCiz(){const D=$('#etiket'),r=etk?.r;D.hidden=!etk;$('#e-bas').hid
 /* deftere yazarken uyar */
 function ilacDurum(x){const L=ara(x).filter(a=>a.p===0||a.p===3),q=anahtar(x);if(!L.length)return x.length>3&&!ara(x).length?{r:'',m:'Bu adı listelerde bulamadım. Etiketteki etken maddeyi “Yasaklı mı, ruhsatlı mı?” bölümünde ara.'}:null;const Y=L.filter(a=>a.t==='y'&&!benzer(a,q));
  const b=Y.find(a=>bitti(a.y))||Y[0];if(b)return{r:bitti(b.y)?'k':'g',m:`${b.ad} ${bitti(b.y)?'yasaklı bir etken madde':'yasaklanıyor'}. ${yasakSoz(b.y)}${GUBREOLUR.includes(b.ad)?' Gübre olarak attıysan yukarıdan Gübre’yi seç.':bitti(b.y)?' Attıysan hasattan önce ziraat mühendisine danış.':''}`};
- const a=L.find(a=>a.t==='u')||L.find(a=>a.t==='e');if(!a)return L[0].t==='r'?{r:'g',m:`${L[0].ad} reçeteli ve kabak için ruhsatlı görünmüyor.`}:null;
+ const U=L.filter(a=>a.t==='u'),uy=U.find(a=>!adFark(a.ad,x));
+ if(U.length&&!uy)return{r:'g',m:`Kayıtta “${U[0].ad}” var ama yazdığın ilacın ${adFark(U[0].ad,x)} farklı. Bu ilacın kabakta ruhsatlı olduğunu doğrulayamadım. Etiketteki etken maddeyi ve oranı “Yasaklı mı, ruhsatlı mı?” bölümünde ara.${KABAK.some(r=>r.u.includes(U[0].ad)&&receteli(r))?' Etken maddesi reçeteyle satılıyor olabilir.':''}`};
+ const a=uy||L.find(a=>a.t==='e');if(!a)return L[0].t==='r'?{r:'g',m:`${L[0].ad} reçeteli ve kabak için ruhsatlı görünmüyor.`}:null;
  const R=KABAK.filter(r=>a.t==='u'?r.u.includes(a.ad):r.et.some(e=>e[1]===a.ad)),G=[...new Set(R.map(r=>gunSoz(r.g,a.t==='u'?a.ad:null)))];
- return{r:R.some(receteli)?'g':'',m:`Kabakta ruhsatlı: ${[...new Set(R.map(r=>HED[r.h].toLocaleLowerCase('tr')))].join(', ')}.${R.some(receteli)?' Reçeteyle satılır.':''} ${G.length===1?`Kayıtta hasada: ${G[0]}.`:'Hasada gün ilaca göre değişir.'} Sen etikettekini yaz.${a.t==='e'?' Etiketteki karışım ve oran kayıttakiyle aynı mı, listeden bak.':''}`}}
+ if(a.t==='e'&&L.filter(b=>b.t==='e').length===1&&R.every(r=>oranUy(x,r.et.find(e=>e[1]===a.ad)[0])==='farkli'))return{r:'g',m:`${a.ad} kabakta kayıtlı ama yazdığın oran kayıtlarda yok. Kayıtlı oranlar: ${[...new Set(R.map(r=>r.et.find(e=>e[1]===a.ad)[0]))].join(', ')}.${R.some(receteli)?' Reçeteyle satılır.':''}`};
+ const tamAd=a.t==='u'&&anahtar(a.ad).tam!==q.tam?` Kayıttaki tam adı ${a.ad}, etikettekiyle aynı mı bak.`:'';
+ return{r:R.some(receteli)?'g':'',m:`Kabakta ruhsatlı: ${[...new Set(R.map(r=>HED[r.h].toLocaleLowerCase('tr')))].join(', ')}.${R.some(receteli)?' Reçeteyle satılır.':''} ${G.length===1?`Kayıtta hasada: ${G[0]}.`:'Hasada gün ilaca göre değişir.'} Sen etikettekini yaz.${tamAd}${a.t==='e'?' Etiketteki karışım ve oran kayıttakiyle aynı mı, listeden bak.':''}`}}
 function durumCiz(){const x=$('#u-ad').value.trim(),D=$('#u-durum'),d=utur==='ilac'&&x.length>2?ilacDurum(x):null;D.hidden=!d;D.className=d?.r==='k'?'msg k':d?.r==='g'?'msg':'soft';if(D.textContent!==(d?.m||''))D.textContent=d?.m||'';
  const G=$('#u-grup'),gu=utur==='ilac'&&x.length>2?grupUyari(x,$('#u-bolum').value.trim(),$('#u-tarih').value||gun(),islem(),duzen):null,gm=gu?grupSozu(gu):'';G.hidden=!gu;if(G.textContent!==gm)G.textContent=gm}
 const yasakti=u=>{if(u.tur!=='ilac')return false;const d=ilacDurum(u.ad);return d?.r==='k'&&ara(u.ad).some(a=>a.t==='y'&&bitti(a.y,u.tarih))};
@@ -788,19 +855,17 @@ function etkiGrubu(ad,hepsi){const q=anahtar(ad),L=ara(ad).filter(a=>a.p===0||a.
  const E=u?[...new Set(KABAK.filter(r=>r.u.includes(u.ad)).flatMap(r=>r.et.map(e=>e[1])))]:L.filter(a=>a.t==='e'&&!benzer(a,q)).map(a=>a.ad);
  return [...new Set(E.filter(e=>GRUP[e]&&(hepsi||!/^(M|BM|P)/.test(GRUP[e]))).map(e=>GTUR[e]+' '+GRUP[e]))]}
 /* son 30 günde aynı seraya atılan son iki ilaçtan biriyle grup ortaksa onu döndürür */
-function grupUyari(ad,bolum,tarih,kayitlar,haric){const G=etkiGrubu(ad);if(!G.length)return null;const ayni=(a,b)=>!a||!b||kucukH(a)===kucukH(b);
+function grupUyari(ad,bolum,tarih,kayitlar,haric){const G=etkiGrubu(ad);if(!G.length)return null;const ayni=(a,b)=>!a||!b||seraH(a)===seraH(b);
  const O=kayitlar.filter(u=>u.tur==='ilac'&&u.id!==haric&&ayni(u.bolum,bolum)&&u.tarih<=tarih&&gunFark(u.tarih,tarih)<=30).sort((a,b)=>a.tarih<b.tarih?1:a.tarih>b.tarih?-1:(b.olustu||0)-(a.olustu||0)).map(u=>({u,g:etkiGrubu(u.ad)})).filter(x=>x.g.length).slice(0,2);
  for(const {u,g} of O){const o=G.filter(x=>g.includes(x));if(o.length)return{u,g:o}}return null}
 const grupSozu=x=>`Bu ilaç ${gunKisa(x.u.tarih)} günü attığın ${x.u.ad} ile aynı etki grubunda (${x.g.join(', ')}). Üst üste aynı grubu atarsan hastalık ya da böcek ilaca alışabilir. Ziraat mühendisine farklı gruptan bir seçenek sor.`;
 /* TEST-BITTI */
 
-/* ilaç işe yaradı mı: aynı seranın ilaçtan önceki son kontrolü ile sonraki son kontrolü karşılaştırılır */
-const SEVIYE={s:0,i:1,g:2,b:3};
-function etkiSoz(u){if(u.tur!=='ilac')return'';const t=k=>gun(new Date(k.tarih)),K=canli().filter(k=>k.sonuc&&SEVIYE[durum(k)]!=null&&(!u.bolum||kucukH(k.bolum)===kucukH(u.bolum))).sort((a,b)=>b.tarih-a.tarih);
- const once=K.find(k=>t(k)<=u.tarih&&gunFark(t(k),u.tarih)<=14),sonra=K.filter(k=>t(k)>u.tarih&&gunFark(u.tarih,t(k))<=21);if(!once)return'';
- if(!sonra.length)return gunFark(u.tarih,gun())>=3&&gunFark(u.tarih,gun())<=21?'<br><span class="soft">İlaçtan sonra kontrol yok. Aynı yeri çek, işe yarayıp yaramadığını gör.</span>':'';
- const a=SEVIYE[durum(once)],b=SEVIYE[durum(sonra[0])],[c,y]=b===0?['et','Sonrası sorun yok']:b<a?['et','Sonrası iyileşiyor']:b>a?['et b','Sonrası kötüleşiyor']:['et g','Sonrası değişmedi'];
- return `<br><span class="${c}">${y}</span> <span class="soft">${esc(baslik(once))} → ${esc(baslik(sonra[0]))}, ${sonra.length} kontrol</span>`}
+/* ilaç işe yaradı mı: hesap ilacEtki içinde, yalnızca aynı sıralar karşılaştırılır */
+function etkiSoz(u){if(u.tur!=='ilac')return'';const e=ilacEtki(u,canli().map(k=>({tarih:gun(new Date(k.tarih)),zaman:k.tarih,bolum:k.bolum,sira:k.sira,yer:k.yer,d:durum(k),ad:sorunAd(k)}))),g=gunFark(u.tarih,gun());if(!e.hasta)return'';
+ if(!e.bakilan)return g>=3&&g<=21?'<br><span class="soft">İlaçtan önce sorunlu olan sıraya sonra bakılmadı. İşe yarayıp yaramadığını görmek için aynı sırayı tekrar çek.</span>':'';
+ const [c,y]=e.kotu?['et b','Kötüleşen sıra var']:e.iyi===e.bakilan?['et','Sonrası iyileşti']:e.iyi?['et g','Kısmen iyileşti']:['et g','Sonrası değişmedi'],P=[[e.iyi,'iyileşti'],[e.ayni,'aynı'],[e.kotu,'kötüleşti'],[e.baska,'başka sorun çıktı']].filter(x=>x[0]).map(x=>x.join(' '));
+ return `<br><span class="${c}">${y}</span> <span class="soft">Tekrar bakılan ${e.bakilan} sıra: ${P.join(', ')}.</span>`}
 
 /* Excel'e aktar: Türkçe Excel için noktalı virgüllü ve BOM'lu CSV. =, +, -, @ ile başlayan yazı formül sayılmasın diye başına ' konur */
 const hucre=v=>{let x=typeof v==='number'?String(v).replace('.',','):v==null?'':String(v);if(typeof v!=='number'&&/^[=+\-@\t\r]/.test(x))x="'"+x;return /[";\r\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x};
@@ -849,7 +914,7 @@ dogalgumus:()=>LF(sac([[150,96],[168,142],[112,128],[96,184],[142,206],[236,92],
 const cizim=id=>BILGI.find(b=>b.id===id)?.tur!=='z'?`<svg viewBox="0 -27 400 371" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${CIZ[id]()}</svg>`:`<svg viewBox="0 0 112 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="112" height="104" fill="#4c9140"/><path d="M-5 104L112-10" stroke="#86bf66" stroke-width="4"/>${CIZ[id]()}</svg>`;
 let bel='',zAcik='',dAcik=false;
 const ACIK={a:'Bitkide ne gördüğünü seç, uyanları göstereyim.',h:'Kabakta görülebilen 8 hastalık.',z:'Kabakta görülebilen 9 zararlı.',b:'Besin eksikliği, döllenme ve hastalık sanılan durumlar.',y:'Bakanlığın Mersin’deki araştırma enstitüsü ve üniversite kaynaklarından. Sayıların çoğu açık alan ve örtüaltı için ortak verilmiştir.'};
-const kart=b=>`<details class="zar" id="z-${b.id}"${zAcik===b.id?' open':''}><summary>${cizim(b.id)}<span><h3>${b.ad}</h3>${b.boy?`<span class="soft" style="padding:0">Boyu: ${b.boy}</span>`:b.hv?`<span class="soft" style="padding:0">Sevdiği ortam: ${b.hv}</span>`:''}<span style="padding:0">${b.y}</span></span></summary><dl>${[['Nasıl görünür?',b.g],['Bitkide ne yapar?',b.z],['Neyle karışır?',b.k],['Nasıl emin olursun?',b.t],['İlaçsız ne yapılır?',b.o],['Ne kadar olursa mücadele gerekir?',b.e&&b.e+'.'],['Ruhsatlı ilaç',b.tur==='b'?'':HED[b.id]?`<button data-ruhsat="${b.id}">Kabakta ruhsatlı ilaçları gör</button>`:'Bakanlık listesinde kabak için ilaç kaydı bulamadım (25 Aralık 2026).'],['Kaynak',b.n.length?[...new Set(b.n.map(i=>KAYNAK[i][0]))].join('; '):'Genel tarım bilgisi']].filter(x=>x[1]).map(([q,c])=>`<div><dt>${q}</dt><dd>${c}</dd></div>`).join('')}</dl></details>`;
+const kart=b=>`<details class="zar" id="z-${b.id}"${zAcik===b.id?' open':''}><summary>${cizim(b.id)}<span><h3>${b.ad}</h3>${b.boy?`<span class="soft" style="padding:0">Boyu: ${b.boy}</span>`:b.hv?`<span class="soft" style="padding:0">Sevdiği ortam: ${b.hv}</span>`:''}<span style="padding:0">${b.y}</span></span></summary><dl>${[['Nasıl görünür?',b.g],['Bitkide ne yapar?',b.z],['Neyle karışır?',b.k],['Nasıl emin olursun?',b.t],['İlaçsız ne yapılır?',b.o],['Ne kadar olursa mücadele gerekir?',b.e&&b.e+'.'],['Ruhsatlı ilaç',b.tur==='b'?'':HED[b.id]?`<button data-ruhsat="${b.id}">Kabakta ruhsatlı ilaçları gör</button>`:`Bakanlık listesinde kabak için ilaç kaydı bulamadım (${listeGun()}).`],['Kaynak',b.n.length?[...new Set(b.n.map(i=>KAYNAK[i][0]))].join('; '):'Genel tarım bilgisi']].filter(x=>x[1]).map(([q,c])=>`<div><dt>${q}</dt><dd>${c}</dd></div>`).join('')}</dl></details>`;
 function rehber(){$('#c-rt').innerHTML=[['a','Belirtiden bul'],['h','Hastalık'],['z','Zararlı'],['b','Besin, bakım'],['y','Yetiştirme']].map(([k,t])=>`<button data-rt="${k}" aria-pressed="${k===rt}">${t}</button>`).join('');
  $('#r-aciklama').textContent=ACIK[rt];$('#c-belirti').hidden=rt!=='a';$('#havakut').hidden=rt!=='y';
  $('#c-belirti').innerHTML=Object.entries(BELIRTI).map(([k,t])=>`<button data-bel="${k}" aria-pressed="${k===bel}">${t}</button>`).join('');
@@ -877,7 +942,7 @@ const HATA={not_granted:'Claude\'a izin verilmedi. Sayfayı yenileyip izin isten
 const hataYaz=k=>(HATA[k]||'Claude\'dan cevap alınamadı. Tekrar dene.')+(k&&!['cancelled','internet','not_granted'].includes(k)?` (Hata kodu: ${k})`:'');
 const gecmis=k=>{const O=canli().filter(x=>x.id!==k.id&&kucukH(x.urun)===kucukH(k.urun)&&gercek(x)),m={};for(const x of O.slice(0,60)){const t=x.geri.durum==='yanlis'?`tahmin "${x.sonuc.saglikli?'Sağlıklı':x.sonuc.olasi[0]?.ad||'belirsiz'}" idi, aslı "${gercek(x)}" çıktı`:`"${gercek(x)}" doğru çıktı`;m[t]=(m[t]||0)+1}return Object.entries(m).slice(0,8).map(([t,n])=>`- ${t} (${n} kez)`).join('\n')};
 const ornekSec=k=>{const g=new Set();return canli().filter(x=>x.id!==k.id&&x.id!==k.onceki&&!x.yerel&&x.foto[0]&&kucukH(x.urun)===kucukH(k.urun)&&gercek(x)).sort((a,b)=>(b.geri.durum==='yanlis')-(a.geri.durum==='yanlis')||b.tarih-a.tarih).filter(x=>!g.has(kucukH(gercek(x)))&&g.add(kucukH(gercek(x)))).slice(0,2)};
-const atilan=k=>islem().filter(u=>(!u.bolum||!k.bolum||kucukH(u.bolum)===kucukH(k.bolum))&&u.tarih>=gunEkle(gun(new Date(k.tarih)),-21)&&u.tarih<=gun(new Date(k.tarih))).slice(0,8).map(u=>`- ${u.tarih}: ${TUR[u.tur]||''} ${JSON.stringify(u.ad)}${!k.bolum&&u.bolum?' (yalnızca '+u.bolum+')':''}`).join('\n');
+const atilan=k=>islem().filter(u=>(!u.bolum||!k.bolum||seraH(u.bolum)===seraH(k.bolum))&&u.tarih>=gunEkle(gun(new Date(k.tarih)),-21)&&u.tarih<=gun(new Date(k.tarih))).slice(0,8).map(u=>`- ${u.tarih}: ${TUR[u.tur]||''} ${JSON.stringify(u.ad)}${!k.bolum&&u.bolum?' (yalnızca '+u.bolum+')':''}`).join('\n');
 function istek(k,eski,G){const gc=gecmis(k),at=atilan(k);return `Sen sebze seralarında bitki sağlığı konusunda deneyimli bir yardımcısın. Türkiye'deki bir seracı sana telefonla çektiği fotoğrafları gösteriyor. Sade Türkçeyle, kısa cümlelerle cevap ver.
 
 Bitki: ${k.urun||'yazılmamış'}
@@ -936,7 +1001,7 @@ async function sor(k,bl,tur){const sample=await pSa;if(!sample)throw{code:'yok'}
  if(ctl.signal.aborted)throw{code:'cancelled'};
  if(lim.modelTiers&&!lim.modelTiers.includes(tur))tur='default';
  const s=temiz(await sample.json(istek(k,eski,G),{images:g,modelTier:tur,cache:false,signal:ctl.signal,onText:()=>{const i=$('#ilerle');if(i)i.textContent='Claude cevabı yazıyor, az kaldı.'}}));return{s,orn}}
-async function guncelle(k,d){if(k.yerel||!db){Object.assign(k,d);tazele();return}await db.doc('kontroller/'+k.id).update(d)}
+async function guncelle(k,d){if(k.yerel||!db){Object.assign(k,d);if('bolum'in d)k.bolumHam=d.bolum;tazele();return}await db.doc('kontroller/'+k.id).update(d)}
 const yazHata=e=>e?.code==='quota_exceeded'?'Kayıt alanı doldu. Eski kayıtları kalıcı silip tekrar dene.':'Kaydedilemedi. İnternetini kontrol edip tekrar dene.';
 async function guvenli(k,d,m,geri){try{await guncelle(k,d);if(m)tost(m,geri)}catch(e){tost(yazHata(e))}}
 function mesgulYap(x,y){mesgul=x;$('#calis').hidden=!x;$('#git').hidden=x;if(y)$('#c-yazi').textContent=y;fotoCiz()}
@@ -988,10 +1053,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if('suz'in d){suz=suz===d.suz?'':d.suz;adet=40;liste()}
  else if('daha'in d){adet+=40;liste()}
  else if(d.yer){yer=yer===d.yer?'':d.yer;yanCiz();taslakYaz()}
- else if('hsera'in d){hsera=d.hsera;harita()}else if(d.hgun){hgun=+d.hgun;harita()}
+ else if('hsera'in d){hsera=d.hsera;birles=false;harita()}else if(d.hgun){hgun=+d.hgun;harita()}
  else if(d.bos){takip=null;$('#i-bolum').value=hsera;$('#i-sira').value=d.bos;yer=d.byer;yanCiz();taslakYaz();git('kontrol')}
  else if(d.tur){utur=d.tur;ilacForm();taslakYaz()}else if('ubolum'in d){$('#u-bolum').value=d.ubolum;ilacForm();taslakYaz()}
- else if(d.duzelt){const u=defter.find(x=>x.id===d.duzelt);if(!u)return;duzen=u.id;utur=TUR[u.tur]?u.tur:'diger';ukayit=u.kayit||null;for(const a of UAL)$('#u-'+a).value=u[a]??'';$('#u-hata').hidden=true;ilacForm();taslakYaz();$('#u-bas').scrollIntoView({block:'start'})}
+ else if(d.duzelt){const u=defter.find(x=>x.id===d.duzelt);if(!u)return;duzen=u.id;utur=TUR[u.tur]?u.tur:'diger';ukayit=u.kayit||null;for(const a of UAL)$('#u-'+a).value=u[a]??'';$('#u-hata').hidden=true;ilacForm();taslakYaz();isek='defter';$('#v-defter').hidden?git('defter'):ilacSekme();$('#u-bas').scrollIntoView({block:'start'});if(b.closest('.yas'))$('#u-bekle').focus({preventScroll:true})}
  else if(d.usil){if(duzen===d.usil)ilacBos();ilacGuncelle(d.usil,{silindi:true},'Kayıt silindi',()=>ilacGuncelle(d.usil,{silindi:false},'Geri getirildi'))}
  else if(d.ugeri)ilacGuncelle(d.ugeri,{silindi:false},'Geri getirildi');
  else if(d.isek){isek=d.isek;acHed='';ilacSekme()}else if(d.sk){sk=d.sk;acHed='';sorguCiz()}
@@ -1020,8 +1085,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if('kopya'in d&&k)navigator.clipboard.writeText(metin(k)).then(()=>tost('Kopyalandı. Mesaja yapıştırabilirsin.'),()=>tost('Kopyalanamadı.'));
  else if(d.silk){const o=bul(d.silk);if(calisan===o.id)return tost('Önce kontrolü durdur.');git('kayitlar');guvenli(o,{silindi:true,tekrar:null},'Kayıt silindi',()=>guvenli(bul(o.id),{silindi:false,tekrar:o.tekrar||null}))}
  else if(d.geri)guvenli(bul(d.geri),{silindi:false},'Geri getirildi');
- else if(d.yok){if(!b.dataset.emin){b.dataset.emin=1;b.textContent='Emin misin? Geri gelmez';return}kaliciSil(bul(d.yok))}});
+ else if(d.yok){if(eminMi(b))kaliciSil(bul(d.yok))}
+ else if(d.uyok){if(eminMi(b))belgeSil('uygulamalar/'+d.uyok)}});
 async function indir(k,i){const dl=await pDl;if(!dl)return tost('Burada indirilemiyor. Fotoğrafın üstüne basılı tutup kaydetmeyi dene.');try{await dl.save({filename:`yaprak-${gun(new Date(k.tarih))}-${i+1}.jpg`,data:await blobAl(k.foto[i])})}catch(e){if(!/declin|cancel|abort|denied/.test(e?.code||''))tost('Fotoğraf indirilemedi.')}}
+async function belgeSil(yol,foto){try{await db.doc(yol).delete();const as=await pAs;if(as)for(const f of foto||[])await as.delete(f).catch(()=>{});tost('Kalıcı silindi')}catch(e){tost(yazHata(e))}}
+const eminMi=b=>{if(b.dataset.emin)return true;b.dataset.emin=1;b.textContent='Emin misin? Geri gelmez';return false};
 async function kaliciSil(k){if(k.yerel){yerel=yerel.filter(x=>x!==k);return tazele()}try{await db.doc('kontroller/'+k.id).delete();const as=await pAs;if(as)for(const f of k.foto||[])await as.delete(f).catch(()=>{});tost('Kalıcı silindi')}catch(e){tost(yazHata(e))}}
 
 document.addEventListener('toggle',e=>{if(e.target.id==='d-yer')dAcik=e.target.open},true);
@@ -1032,7 +1100,7 @@ let hprob='',tfoto=null,trenk='sari',tyeni=true,tctl=null,tsonuc=null,tsera='',t
 const yarin=()=>gunEkle(gun(),1);
 const tamSay=(v,al,us)=>Number.isInteger(v)&&v>=al&&v<=us?v:null;
 function tuzakNorm(v){if(!/^\d{4}-\d\d-\d\d$/.test(v.tarih))return null;const say={};for(const z of TZ)say[z]=tamSay(v.say?.[z],0,99999)??0;
- return{id:v.id,tarih:v.tarih,bolum:String(v.bolum||''),sira:tamSay(v.sira,1,200),renk:v.renk==='mavi'?'mavi':'sari',gun:tamSay(v.gun,1,60),yeni:v.yeni!==false,say,kaynak:v.kaynak==='foto'?'foto':'elle',guven:String(v.guven||''),not:String(v.not||''),foto:Array.isArray(v.foto)?v.foto.map(String):[],olustu:Number(v.olustu)||0,silindi:v.silindi===true}}
+ return{id:v.id,tarih:v.tarih,bolum:String(v.bolum||''),sira:tamSay(v.sira,1,200),renk:v.renk==='mavi'?'mavi':'sari',no:tamSay(v.no,2,99),gun:tamSay(v.gun,1,60),yeni:v.yeni!==false,say,kaynak:v.kaynak==='foto'?'foto':'elle',guven:String(v.guven||''),not:String(v.not||''),foto:Array.isArray(v.foto)?v.foto.map(String):[],olustu:Number(v.olustu)||0,silindi:v.silindi===true}}
 function havaNorm(v){if(!v||!/^\d{4}-\d\d-\d\d$/.test(v.tarih))return null;const x=havaTemiz({...(v.veri||{}),tarih:v.tarih,kaynaklar:v.kaynak});if(!x)return null;const {kaynak,...veri}=x;return{tarih:v.tarih,alindi:Number(v.alindi)||0,konum:String(v.konum||''),veri,kaynak,elle:v.elle===true}}
 async function ayarKaydet(d){const y={...ayar,...d};if(!db)throw{code:'yok'};await db.doc('ayarlar/genel').set(y);ayar=y}
 async function havaKaydet(veri,elle,kaynak){const d={tarih:yarin(),alindi:Date.now(),konum:ayar.konum,veri,kaynak:kaynak||[],elle:!!elle};hava=d;if(db)await db.doc('ayarlar/hava').set(d)}
@@ -1071,9 +1139,9 @@ function yarinCiz(zorla){const Y=$('#yarin');if(!Y)return;if(!db){Y.hidden=true;
  else if(!ayar.konum&&!h)ic=`<h3>Yarın hastalık riski</h3><p>Yarının hava tahmininden mildiyö gibi hastalıkların riskini bir gün önceden hesaplarım. Bunun için seranın olduğu ilçeyi yaz.</p><div class="row"><button data-ayar>İlçeyi yaz</button><button data-havaelle>Tahmini kendim yazayım</button></div>`;
  else if(!h)ic=`<h3>Yarın hastalık riski</h3><p>${esc(ayar.konum)} için yarının hava tahminine bakıp hastalık riskini hesaplarım.</p>${havaHata?`<p class="msg k">${esc(havaHata)}</p>`:''}<div class="row"><button class="ana" data-havagetir>Yarının riskini getir</button><button data-havaelle>Kendim yazayım</button></div>`;
  else{const r=yarinRisk(h.veri),k=r.L.find(x=>x[0]==='k'&&x[2])||r.L.find(x=>x[0]==='m'&&x[2]),ad=k&&BILGI.find(b=>b.id===k[2])?.ad,v=h.veri;sev=r.seviye;
-  const bas=r.seviye==='yuksek'?(ad?`${ad} riski yüksek`:'Risk yüksek'):r.seviye==='orta'?(ad?`${ad} riski var`:'Dikkat'):'Öne çıkan bir risk yok';
+  const bas=r.seviye==='yuksek'?(ad?`${ad} riski yüksek`:'Risk yüksek'):r.seviye==='orta'?(ad?`${ad} riski var`:'Dikkat'):r.seviye==='bilinmiyor'?'nem bilinmiyor, hastalık riski hesaplanamadı':'Öne çıkan bir risk yok';
   const deger=[v.min!=null&&v.max!=null?`${v.min}-${v.max} °C`:v.max!=null?`en çok ${v.max} °C`:v.min!=null?`en az ${v.min} °C`:'',v.nemMin!=null&&v.nemMax!=null?`nem %${v.nemMin}-${v.nemMax}`:v.nemMax!=null?`nem en çok %${v.nemMax}`:'',v.nemSaat!=null?`${v.nemSaat} saat nem %90 üstü`:'',v.yagis===true?'yağmur var':v.yagis===false?'yağmur yok':''].filter(Boolean).join(', ');
-  ic=`<h3>Yarın, ${gunKisa(t)}: ${esc(bas)}</h3>${deger?`<p class="soft">Dışarıda ${esc(deger)}.</p>`:''}${havaYaz(r.L.filter(x=>x[0]!=='s'))}${r.yap.length?`<div><b>Ne yapmalı?</b>${ul(r.yap)}</div>`:''}
+  ic=`<h3>Yarın, ${gunKisa(t)}: ${esc(bas)}</h3>${deger?`<p class="soft">Dışarıda ${esc(deger)}.</p>`:''}${havaYaz(r.L.filter(x=>x[0]!=='s'))}${r.nemYok?'<p>Hastalık riski neme bağlıdır. “Kendim düzelt”e basıp yarının en yüksek nemini yaz.</p>':''}${r.yap.length?`<div><b>Ne yapmalı?</b>${ul(r.yap)}</div>`:''}
   <p class="soft">${h.elle?'Senin yazdığın tahmin':esc(h.konum)+' için dış hava tahmini'}, ${gunYaz(h.alindi)}. Sera içi dışarıdan farklıdır. Hava uygun olması hastalık var demek değildir.${r.tahmini?' Nemin kaç saat yüksek kalacağı en yüksek nemden tahmin edildi.':''}</p>
   ${h.kaynak?.length?`<p class="soft">Kaynak: ${h.kaynak.map(k=>`<a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.ad)}</a>`).join(', ')}</p>`:''}
   ${havaHata?`<p class="msg k">${esc(havaHata)}</p>`:''}<div class="row">${ayar.konum?'<button data-havagetir>Yenile</button>':''}<button data-havaelle>Kendim düzelt</button></div>`}
@@ -1086,9 +1154,9 @@ async function havaElleKaydet(){const g=i=>$('#'+i).value,mn=say(g('e-min'),-30,
 /* hatırlatmalar: aynı gün "Tamam" denen gizlenir */
 const kapaliOku=()=>{try{const v=JSON.parse(localStorage.getItem('sera-hat-kapali')||'{}');return v.gun===gun()?v.L:[]}catch(e){return[]}};
 const kapat=a=>{try{localStorage.setItem('sera-hat-kapali',JSON.stringify({gun:gun(),L:[...kapaliOku(),a]}))}catch(e){}};
-function hatCiz(){const Y=yasak(),K=kapaliOku(),R=hatirlatmalar({bugun:gun(),kontroller:canli().map(k=>({id:k.id,tarih:gun(new Date(k.tarih)),bolum:k.bolum,tekrar:k.tekrar,yazi:baslik(k),yer:konum(k)})),seralar:adlar(),defter:islem(),tuzak:tuzaklar.filter(t=>!t.silindi),bakma:ayar.bakma,tuzakGun:ayar.tuzakGun,takip}).filter(x=>!K.includes(x.anahtar)).slice(0,8);
- $('#hat').hidden=!R.length&&!Y.length;
- $('#hat').innerHTML=Y.map(u=>`<div class="yas">${yasakYaz(u)}</div>`).join('')+R.map(x=>`<div><span>${esc(x.metin)}</span><span class="row">${x.tur==='cek'?`<button type="button" data-takip="${esc(x.id)}">Tekrar çek</button>`:x.tur==='ilac'?`<button type="button" data-itekrar="${esc(x.id)}">Deftere yaz</button>`:x.tur==='tuzak'?`<button type="button" data-tsay="${esc(x.bolum)}">Tuzak say</button>`:x.tur==='bak'?`<button type="button" data-bolum="${esc(x.bolum)}">Kontrol et</button>`:''}<button type="button" data-hkapat="${esc(x.anahtar)}" aria-label="Bugünlük gizle">Tamam</button></span></div>`).join('')}
+function hatCiz(){const Y=yasak(),N=beklemeYok(islem(),gun()),K=kapaliOku(),R=hatirlatmalar({bugun:gun(),kontroller:canli().map(k=>({id:k.id,tarih:gun(new Date(k.tarih)),bolum:k.bolum,tekrar:k.tekrar,yazi:baslik(k),yer:konum(k)})),seralar:adlar(),defter:islem(),tuzak:tuzaklar.filter(t=>!t.silindi),bakma:ayar.bakma,tuzakGun:ayar.tuzakGun,takip}).filter(x=>!K.includes(x.anahtar)).slice(0,8);
+ $('#hat').hidden=!R.length&&!Y.length&&!N.length;
+ $('#hat').innerHTML=Y.map(u=>`<div class="yas">${yasakYaz(u)}</div>`).join('')+N.map(beklemeYaz).join('')+R.map(x=>`<div><span>${esc(x.metin)}</span><span class="row">${x.tur==='cek'?`<button type="button" data-takip="${esc(x.id)}">Tekrar çek</button>`:x.tur==='ilac'?`<button type="button" data-itekrar="${esc(x.id)}">Deftere yaz</button>`:x.tur==='tuzak'?`<button type="button" data-tsay="${esc(x.bolum)}">Tuzak say</button>`:x.tur==='bak'?`<button type="button" data-bolum="${esc(x.bolum)}">Kontrol et</button>`:''}<button type="button" data-hkapat="${esc(x.anahtar)}" aria-label="Bugünlük gizle">Tamam</button></span></div>`).join('')}
 
 /* yapışkan tuzak */
 const tuzakIstek=n=>`Bunlar sakız kabak serasında asılı bir yapışkan tuzağın fotoğrafının ${n} parçası.${n>1?' Parçalar üst üste binmiyor; her böceği yalnızca kendi parçasında say.':''}
@@ -1107,35 +1175,52 @@ async function parcala(f,n){let im;try{im=await createImageBitmap(f,{imageOrient
  for(let j=0;j<r;j++)for(let i=0;i<c;i++){const sx=Math.round(i*w/c),sy=Math.round(j*h/r),sw=Math.round((i+1)*w/c)-sx,sh=Math.round((j+1)*h/r)-sy,o=Math.min(1,1600/Math.max(sw,sh)),cv=document.createElement('canvas');cv.width=Math.round(sw*o);cv.height=Math.round(sh*o);const g=cv.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,sx,sy,sw,sh,0,0,cv.width,cv.height);
   const b=await new Promise(z=>cv.toBlob(z,'image/jpeg',.9));if(!b)throw{code:'image_rejected'};P.push(b)}
  return P}
-const tuzakAktif=()=>({bolum:ayniAd($('#t-bolum').value),sira:/^\d+$/.test($('#t-sira').value.trim())?+$('#t-sira').value.trim():null,renk:trenk});
-function oncekiTuzak(){const a=tuzakAnahtar(tuzakAktif());if(!kucukH($('#t-bolum').value))return null;return tuzaklar.filter(t=>!t.silindi&&tuzakAnahtar(t)===a).sort((x,y)=>x.tarih<y.tarih?1:x.tarih>y.tarih?-1:y.olustu-x.olustu)[0]||null}
+const tuzakAktif=()=>({bolum:ayniAd($('#t-bolum').value),sira:/^\d+$/.test($('#t-sira').value.trim())?+$('#t-sira').value.trim():null,renk:trenk,no:tno>1?tno:null});
+/* aynı yerdeki tuzaklar: 1, 2, … ; tayni: bugün sayılmış tuzak için seçim (ekle, yerine, baska) */
+let tno=1,tayni='',tyer='';
+const yerTuzak=()=>{const y=tuzakYeri(tuzakAktif());return seraH($('#t-bolum').value)?Math.max(0,...tuzaklar.filter(t=>!t.silindi&&tuzakYeri(t)===y).map(t=>t.no||1)):0};
+const oncekiTuzak=()=>tayni==='baska'?null:ayniTuzak();
+function ayniTuzak(){const a=tuzakAnahtar(tuzakAktif());if(!seraH($('#t-bolum').value))return null;return tuzaklar.filter(t=>!t.silindi&&tuzakAnahtar(t)===a).sort((x,y)=>x.tarih<y.tarih?1:x.tarih>y.tarih?-1:y.olustu-x.olustu)[0]||null}
 function tHata(m){const h=$('#t-hata');h.textContent=m||'';h.hidden=!m}
-function tuzakForm(){const s=$('#t-bolum').value.trim();$('#c-tbolum').innerHTML=adlar().slice(0,6).map(a=>`<button type="button" data-tbolum="${esc(a)}" aria-pressed="${kucukH(a)===kucukH(s)}">${esc(a)}</button>`).join('');
+function tuzakForm(){const s=$('#t-bolum').value.trim(),y=tuzakYeri(tuzakAktif());if(y!==tyer){tyer=y;tno=1;tayni=''}
+ const enc=yerTuzak(),nk=$('#t-no');nk.hidden=enc<2;nk.innerHTML=enc<2?'':`<label>Hangi tuzak?</label><div class="chips" style="margin-top:0">${Array.from({length:enc},(_,i)=>`<button type="button" data-tno="${i+1}" aria-pressed="${tno===i+1&&tayni!=='baska'}">${i+1}. tuzak</button>`).join('')}</div>`;
+ $('#c-tbolum').innerHTML=adlar().slice(0,6).map(a=>`<button type="button" data-tbolum="${esc(a)}" aria-pressed="${seraH(a)===seraH(s)}">${esc(a)}</button>`).join('');
  document.querySelectorAll('[data-renk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.renk===trenk));document.querySelectorAll('[data-tyeni]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.tyeni==='1')===tyeni));
  $('#t-foto').innerHTML=tfoto?`<figure class="tf"><img src="${tfoto.url}" alt="Tuzağın fotoğrafı"><button type="button" data-tcikar>Çıkar</button></figure>`:'';
  $('#t-cek').textContent=tfoto?'Yeniden çek':'Tuzağın fotoğrafını çek';$('#t-say').hidden=!tfoto||!!tctl;
- const o=oncekiTuzak(),birikti=o&&!o.yeni;$('#t-gunk').hidden=!!birikti;if(!$('#t-gun').dataset.el)$('#t-gun').value=o&&o.yeni?Math.max(1,gunFark(o.tarih,gun())):'';
+ const say0=t=>TZ.filter(z=>t.say[z]).map(z=>`${TZAD[z].toLocaleLowerCase('tr')} ${t.say[z]}`).join(', ')||'böcek yok',ay=ayniTuzak(),bugunku=ay&&ay.tarih===gun()?ay:null;if(!bugunku)tayni='';
+ $('#t-ayni').hidden=!bugunku;$('#t-ayni').innerHTML=bugunku?`<label>Bu yerdeki tuzağı bugün saydın (${esc(say0(bugunku))}). Şimdiki sayım ne?</label><div class="chips" style="margin-top:0">${[['ekle','Öbür yüzü, üstüne ekle'],['yerine','Yanlış saydım, yerine yaz'],['baska','Başka bir tuzak']].map(([k,t])=>`<button type="button" data-tayni="${k}" aria-pressed="${k===tayni}">${t}</button>`).join('')}</div>`:'';
+ $('#t-bilgi').hidden=!!bugunku&&tayni!=='baska';$('#t-kaydet').disabled=!!tctl||tyaz;
+ const o=bugunku?null:ay,birikti=o&&!o.yeni;$('#t-gunk').hidden=!!birikti;if(!$('#t-gun').dataset.el)$('#t-gun').value=o&&o.yeni?Math.max(1,gunFark(o.tarih,gun())):'';
  $('#t-onceki').hidden=!o;$('#t-onceki').textContent=!o?'':birikti?`Bu tuzak en son ${gunKisa(o.tarih)} günü sayıldı ve yenilenmedi. Şimdi tuzaktaki bütün böcekleri say; yeni yakalananları uygulama önceki sayıdan çıkarır.`:`Bu tuzağın önceki sayımı ${gunKisa(o.tarih)} günüydü ve tuzak yenilenmişti.`;
  const D=$('#t-durum');D.innerHTML=tctl?'<div class="calis"><b>Claude tuzaktaki böcekleri sayıyor…</b><i></i><button type="button" data-tdur>Durdur</button></div>':tsonuc?.uyari?`<p class="msg k">${esc(tsonuc.uyari)}</p>`:tsonuc?`<p class="msg">Claude saydı (güven: ${({dusuk:'düşük',orta:'orta',yuksek:'yüksek'})[tsonuc.guven]}). Sayılar aşağıya yazıldı, yanlışsa düzelt.${tsonuc.kalabalik?' Tuzak çok kalabalık, sayı yaklaşık.':''}${tsonuc.not?' '+esc(tsonuc.not):''}</p>`:''}
 async function tuzakSay(){if(!tfoto||tctl)return;tHata('');const sample=await pSa;if(!sample)return tHata(hataYaz('yok'));const lim=await sample.limits().catch(()=>null);if(!lim?.images)return tHata(hataYaz('images_unavailable'));
- tctl=new AbortController();tsonuc=null;tuzakForm();
- try{const P=await parcala(tfoto.asil||tfoto.blob,Math.min(4,lim.images.maxCount||1));const s=tuzakTemiz(await sample.json(tuzakIstek(P.length),{images:P,cache:false,signal:tctl.signal}));
-  if(!s.uygun)tsonuc={uyari:'Fotoğrafta tuzak net görünmüyor. Tuzağı düz tutup yakından, gölgesiz yeniden çek.'};else{for(const z of TZ)$('#t-'+z).value=s.say[z];tsonuc=s}}
- catch(e){if(e?.code!=='cancelled')tHata(hataYaz(e?.code||''))}
- tctl=null;tuzakForm()}
-function tuzakBos(){if(tfoto)URL.revokeObjectURL(tfoto.url);tfoto=tsonuc=null;for(const z of TZ)$('#t-'+z).value='';$('#t-not').value='';$('#t-sira').value='';$('#t-gun').value='';delete $('#t-gun').dataset.el;tyeni=true;tHata('');tuzakForm()}
-async function tuzakKaydet(){if(tyaz)return;tHata('');const bo=ayniAd($('#t-bolum').value),sr=$('#t-sira').value.trim(),gn=$('#t-gun').value.trim();
+ const ben=tctl=new AbortController(),f=tfoto;tsonuc=null;tuzakForm();
+ try{const P=await parcala(f.asil||f.blob,Math.min(4,lim.images.maxCount||1));const s=tuzakTemiz(await sample.json(tuzakIstek(P.length),{images:P,cache:false,signal:ben.signal}));
+  /* bu arada fotoğraf değiştiyse eski cevabı yazma */
+  if(tctl===ben&&tfoto===f&&!ben.signal.aborted){if(!s.uygun)tsonuc={uyari:'Fotoğrafta tuzak net görünmüyor. Tuzağı düz tutup yakından, gölgesiz yeniden çek.'};else{for(const z of TZ)$('#t-'+z).value=s.say[z];tsonuc=s}}}
+ catch(e){if(tctl===ben&&e?.code!=='cancelled'&&!ben.signal.aborted)tHata(hataYaz(e?.code||''))}
+ if(tctl===ben)tctl=null;tuzakForm()}
+/* yeni fotoğraf gelince ya da çıkarılınca eski sayım ve eski sayılar kalmasın */
+function tuzakFotoDegis(y){tctl?.abort();tctl=null;if(tfoto)URL.revokeObjectURL(tfoto.url);if(tsonuc?.say)for(const z of TZ)$('#t-'+z).value='';tfoto=y;tsonuc=null}
+function tuzakBos(){tuzakFotoDegis(null);for(const z of TZ)$('#t-'+z).value='';$('#t-not').value='';$('#t-sira').value='';$('#t-gun').value='';delete $('#t-gun').dataset.el;tyeni=true;tno=1;tayni='';tHata('');tuzakForm()}
+async function tuzakKaydet(){if(tyaz)return;if(tctl)return tHata('Claude hâlâ sayıyor. Bitince kaydet ya da Durdur’a bas.');tHata('');const bo=ayniAd($('#t-bolum').value),sr=$('#t-sira').value.trim(),gn=$('#t-gun').value.trim();
  if(!bo)return tHata('Hangi sera olduğunu yaz.');if(sr&&(!/^\d+$/.test(sr)||+sr<1||+sr>200))return tHata('Sıra numarasını 1 ile 200 arasında yaz ya da boş bırak.');
+ if(TZ.every(z=>!$('#t-'+z).value.trim()))return tHata(`Böcek sayısı boş. ${tfoto?'Önce “Fotoğraftan say”a bas ya da sayıları kendin yaz.':'Sayıları yaz.'} Tuzakta hiç böcek yoksa 0 yaz.`);
  const sy={};for(const z of TZ){const v=$('#t-'+z).value.trim();if(v&&!/^\d{1,5}$/.test(v))return tHata(`${TZAD[z]} sayısını rakamla yaz.`);sy[z]=v?+v:0}
- const o=oncekiTuzak(),birikti=o&&!o.yeni;if(!birikti&&gn&&(!/^\d{1,2}$/.test(gn)||+gn<1||+gn>60))return tHata('Tuzağın kaç gündür asılı olduğunu 1 ile 60 arasında yaz.');
+ const ay=ayniTuzak(),bugunku=ay&&ay.tarih===gun()?ay:null;if(bugunku&&!tayni)return tHata('Bu tuzağı bugün zaten saydın. Yukarıdan öbür yüzü mü, düzeltme mi, başka tuzak mı olduğunu seç.');
+ const o=bugunku?null:ay,birikti=o&&!o.yeni;if((!bugunku||tayni==='baska')&&!birikti&&gn&&(!/^\d{1,2}$/.test(gn)||+gn<1||+gn>60))return tHata('Tuzağın kaç gündür asılı olduğunu 1 ile 60 arasında yaz.');
  if(!db)return tHata('Kayıtlara şu an ulaşılamıyor.');tyaz=true;$('#t-kaydet').disabled=true;
- const k={tarih:gun(),bolum:bo,sira:sr?+sr:null,renk:trenk,gun:birikti?null:gn?+gn:o?Math.max(1,gunFark(o.tarih,gun())):7,yeni:tyeni,say:sy,kaynak:tsonuc?.say?'foto':'elle',claude:tsonuc?.say||null,guven:tsonuc?.guven||'',not:$('#t-not').value.trim(),foto:[],olustu:Date.now(),silindi:false};
- const as=await pAs;try{if(tfoto&&as)k.foto.push((await as.upload(tfoto.blob)).id);await db.collection('tuzaklar').doc().set(k);tuzakBos();tost('Tuzak sayımı kaydedildi')}
- catch(e){for(const f of k.foto)as?.delete(f).catch(()=>{});tHata(yazHata(e))}
- tyaz=false;$('#t-kaydet').disabled=false}
+ const no=$('#t-not').value.trim(),as=await pAs,yf=[];let tamam=false;
+ try{if(tfoto&&as)yf.push((await as.upload(tfoto.blob)).id);
+  if(bugunku&&tayni!=='baska'){const ekle=tayni==='ekle';await db.doc('tuzaklar/'+bugunku.id).update({say:Object.fromEntries(TZ.map(z=>[z,sy[z]+(ekle?bugunku.say[z]:0)])),foto:[...bugunku.foto,...yf],not:(ekle?[bugunku.not,no].filter(Boolean).join(' · '):no||bugunku.not).slice(0,400)});tost(ekle?'Öbür yüz eklendi':'Sayım düzeltildi')}
+  else{const nn=tayni==='baska'?yerTuzak()+1:tno;await db.collection('tuzaklar').doc().set({tarih:gun(),bolum:bo,sira:sr?+sr:null,renk:trenk,no:nn>1?nn:null,gun:birikti?null:gn?+gn:o?Math.max(1,gunFark(o.tarih,gun())):7,yeni:tyeni,say:sy,kaynak:tsonuc?.say?'foto':'elle',claude:tsonuc?.say||null,guven:tsonuc?.guven||'',not:no,foto:yf,olustu:Date.now(),silindi:false});tost(nn>1?`${nn}. tuzak olarak kaydedildi`:'Tuzak sayımı kaydedildi')}
+  tamam=true}
+ catch(e){for(const f of yf)as?.delete(f).catch(()=>{});tHata(yazHata(e))}
+ tyaz=false;$('#t-kaydet').disabled=false;if(tamam)tuzakBos()}
 function tuzakListe(){const L=$('#tuzak'),T=tuzaklar.filter(t=>!t.silindi),S=tuzaklar.filter(t=>t.silindi);
  if(!T.length){L.innerHTML='<p class="soft">Henüz tuzak sayımı yok. İlk sayımı kaydedince haftalık grafik burada görünür.</p>'+silinenTuzak(S);return}
- const R=tuzakNet(T),A=[];for(const t of T)if(!A.some(a=>kucukH(a)===kucukH(t.bolum)))A.push(t.bolum);if(tsera&&!A.some(a=>kucukH(a)===kucukH(tsera)))tsera='';
+ const R=tuzakNet(T),A=[];for(const t of T)if(!A.some(a=>seraH(a)===seraH(t.bolum)))A.push(t.bolum);if(tsera&&!A.some(a=>seraH(a)===seraH(tsera)))tsera='';
  const H=tuzakHafta(R,tsera,gun()),U=tuzakUyari(H),mx=Math.max(1,...H.flatMap(h=>[h.beyazsinek||0,h.thrips||0]));
  const cubuk=(h,z)=>`<div class="cb"><span><i class="${z==='beyazsinek'?'bs':'th'}" style="width:${h[z]==null?0:Math.max(2,Math.round(h[z]/mx*100))}%"></i></span><b>${h[z]==null?'–':String(h[z]).replace('.',',')}</b></div>`;
  L.innerHTML=`<h3>Haftalık yakalama</h3>
@@ -1144,14 +1229,16 @@ function tuzakListe(){const L=$('#tuzak'),T=tuzaklar.filter(t=>!t.silindi),S=tuz
  <p class="soft">Tuzak başına bir haftada yakalanan ortalama böcek. Her satır o pazartesi başlayan haftadır; çizgi (–) o hafta sayım yapılmadığını gösterir.</p>
  <div class="acik"><span><i class="bs"></i>Beyazsinek</span><span><i class="th"></i>Thrips</span></div>
  <div class="hg">${H.map(h=>`<div><span>${gunKisa(h.hafta)}</span>${cubuk(h,'beyazsinek')}${cubuk(h,'thrips')}</div>`).join('')}</div>
- <div><h3 style="margin-bottom:8px">Son sayımlar</h3>${[...R].reverse().slice(0,20).map(t=>`<div class="sil"><span><b>${esc(t.bolum)}${t.sira?', '+t.sira+'. sıra':''}</b> <span class="soft">· ${t.renk==='mavi'?'mavi':'sarı'} tuzak · ${gunKisa(t.tarih)}</span><br>${TZ.filter(z=>t.say[z]).map(z=>`${TZAD[z]} ${t.say[z]}`).join(', ')||'Böcek yok'}${TZ.some(z=>t.net[z]!==t.say[z])?`<br><span class="soft">Yeni yakalanan: ${TZ.filter(z=>t.net[z]).map(z=>`${TZAD[z].toLocaleLowerCase('tr')} ${t.net[z]}`).join(', ')||'yok'}</span>`:''}${t.not?`<br><span class="soft">${esc(t.not)}</span>`:''}</span><button data-tsil="${esc(t.id)}">Sil</button></div>`).join('')}</div>`+silinenTuzak(S)}
-const silinenTuzak=S=>S.length?`<details><summary>Silinen sayımlar (${S.length})</summary>${S.map(t=>`<div class="sil"><span>${esc(t.bolum)} · ${gunKisa(t.tarih)}</span><button data-tgeri="${esc(t.id)}">Geri getir</button></div>`).join('')}</details>`:'';
-async function tuzakGuncelle(id,d,m,geri){try{await db.doc('tuzaklar/'+id).update(d);tost(m,geri)}catch(e){tost(yazHata(e))}}
+ <div><h3 style="margin-bottom:8px">Son sayımlar</h3>${[...R].reverse().slice(0,20).map(t=>`<div class="sil tzs">${kucuk(t)}<span><b>${esc(t.bolum)}${t.sira?', '+t.sira+'. sıra':''}${t.no?', '+t.no+'. tuzak':''}</b> <span class="soft">· ${t.renk==='mavi'?'mavi':'sarı'} tuzak · ${gunKisa(t.tarih)}</span><br>${TZ.filter(z=>t.say[z]).map(z=>`${TZAD[z]} ${t.say[z]}`).join(', ')||'Böcek yok'}${TZ.some(z=>t.net[z]!==t.say[z])?`<br><span class="soft">Yeni yakalanan: ${TZ.filter(z=>t.net[z]).map(z=>`${TZAD[z].toLocaleLowerCase('tr')} ${t.net[z]}`).join(', ')||'yok'}</span>`:''}${t.not?`<br><span class="soft">${esc(t.not)}</span>`:''}</span><button data-tsil="${esc(t.idler.join(','))}">Sil</button></div>`).join('')}</div>`+silinenTuzak(S)}
+const silinenTuzak=S=>S.length?`<details><summary>Silinen sayımlar (${S.length})</summary>${S.map(t=>`<div class="sil"><span>${esc(t.bolum)} · ${gunKisa(t.tarih)}</span><span class="row"><button data-tgeri="${esc(t.id)}">Geri getir</button><button data-tyok="${esc(t.id)}">Kalıcı sil</button></span></div>`).join('')}</details>`:'';
+async function tuzakGuncelle(id,d,m,geri){try{for(const x of id.split(','))await db.doc('tuzaklar/'+x).update(d);tost(m,geri)}catch(e){tost(yazHata(e))}}
 
 /* haftalık özet */
-function ozetVeri(){return haftaOzet({bitis:gunEkle(gun(),-7*ohafta),kontroller:canli().filter(buUrun).map(k=>({tarih:gun(new Date(k.tarih)),bolum:k.bolum,sira:k.sira,ad:baslik(k),d:durum(k)})),tuzak:tuzakNet(tuzaklar.filter(t=>!t.silindi)),defter:islem(),seralar:seralar.map(s=>s.ad)})}
-function ozetEk(){const L=[],h=ohafta===0&&gecerliHava();if(h){const r=yarinRisk(h.veri),k=r.L.find(x=>x[0]==='k'&&x[2])||r.L.find(x=>x[0]==='m'&&x[2]);L.push(`Yarın (${gunKisa(h.tarih)}): ${r.seviye==='yuksek'?'hastalık riski yüksek':r.seviye==='orta'?'dikkat':'öne çıkan risk yok'}${k?', '+(BILGI.find(b=>b.id===k[2])?.ad||''):''}.`)}
- for(const u of yasak())L.push(`${u.bolum||'Bütün seralar'}: ${gunKisa(hasat(u))} gününden önce hasat yok (${u.ad}).`);return L.join('\n')}
+function ozetVeri(){return haftaOzet({bitis:gunEkle(gun(),-7*ohafta),kontroller:canli().filter(buUrun).map(k=>({tarih:gun(new Date(k.tarih)),bolum:k.bolum,sira:k.sira,ad:sorunAd(k),d:durum(k)})),tuzak:tuzakNet(tuzaklar.filter(t=>!t.silindi)),defter:islem(),seralar:seralar.map(s=>s.ad)})}
+function ozetEk(){const L=[],h=ohafta===0&&gecerliHava();if(h){const r=yarinRisk(h.veri),k=r.L.find(x=>x[0]==='k'&&x[2])||r.L.find(x=>x[0]==='m'&&x[2]);L.push(`Yarın (${gunKisa(h.tarih)}): ${r.seviye==='yuksek'?'hastalık riski yüksek':r.seviye==='orta'?'dikkat':r.seviye==='bilinmiyor'?'nem bilinmiyor, hastalık riski hesaplanamadı':'öne çıkan risk yok'}${k?', '+(BILGI.find(b=>b.id===k[2])?.ad||''):''}.`)}
+ for(const u of yasak())L.push(`${u.bolum||'Bütün seralar'}: ${gunKisa(hasat(u))} gününden önce hasat yok (${u.ad}).`);
+ if(ohafta===0)for(const u of beklemeYok(islem(),gun()))L.push(`${u.bolum||'Bütün seralar'}: ${u.ad} için bekleme günü yazılmadı, etikete bakılmalı.`);
+ const ads=canli().filter(k=>!k.bolum&&gun(new Date(k.tarih))>gunEkle(gun(),-7*ohafta-7)&&gun(new Date(k.tarih))<=gunEkle(gun(),-7*ohafta)).length;if(ads)L.push(`Sera adı yazılmamış ${ads} kontrol bu özette yok.`);return L.join('\n')}
 function ozetCiz(){const O=ozetVeri(),D=$('#ozet');
  $('#c-ohafta').innerHTML=[0,1,2,3].map(i=>`<button data-ohafta="${i}" aria-pressed="${i===ohafta}">${i?i===1?'Önceki hafta':i+' hafta önce':'Son 7 gün'}</button>`).join('');
  const ek=ozetEk();
@@ -1166,7 +1253,7 @@ async function dosyaIndir(f,b){const dl=await pDl;if(dl){try{await dl.save({file
 
 $('#ayar-ac').onclick=ayarAc;$('#a-vaz').onclick=()=>$('#ayarlar').close();$('#f-ayar').onsubmit=e=>{e.preventDefault();ayarFormKaydet()};
 $('#t-cek').onclick=()=>$('#tf-cek').click();$('#t-gal').onclick=()=>$('#tf-galeri').click();$('#t-say').onclick=tuzakSay;$('#f-tuzak').onsubmit=e=>{e.preventDefault();tuzakKaydet()};
-for(const i of['#tf-cek','#tf-galeri'])$(i).onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const b=await kucult(f);if(tfoto)URL.revokeObjectURL(tfoto.url);tfoto={blob:b,url:URL.createObjectURL(b),asil:f};tsonuc=null;tHata('')}catch(x){tHata('Bu fotoğraf açılamadı. Başka bir fotoğraf dene.')}tuzakForm()};
+for(const i of['#tf-cek','#tf-galeri'])$(i).onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const b=await kucult(f);tuzakFotoDegis({blob:b,url:URL.createObjectURL(b),asil:f});tHata('')}catch(x){tHata('Bu fotoğraf açılamadı. Başka bir fotoğraf dene.')}tuzakForm()};
 $('#t-gun').oninput=e=>{e.target.dataset.el=1};$('#t-bolum').oninput=$('#t-sira').oninput=()=>tuzakForm();
 $('#o-kopya').onclick=()=>navigator.clipboard.writeText(ozetYazi()).then(()=>tost('Özet kopyalandı. Mesaja yapıştırabilirsin.'),()=>tost('Kopyalanamadı.'));
 $('#o-indir').onclick=()=>{const O=ozetVeri();dosyaIndir(`sera-haftalik-ozet-${O.bit}.txt`,new Blob(['\ufeff'+ozetYazi().replace(/\n/g,'\r\n')],{type:'text/plain;charset=utf-8'}))};
@@ -1182,15 +1269,20 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if('tsay'in d){$('#t-bolum').value=d.tsay;git('tuzak')}
  else if('tbolum'in d){$('#t-bolum').value=d.tbolum;tuzakForm()}
  else if(d.renk){trenk=d.renk;tuzakForm()}else if(d.tyeni){tyeni=d.tyeni==='1';tuzakForm()}
- else if('tcikar'in d){if(tfoto)URL.revokeObjectURL(tfoto.url);tfoto=tsonuc=null;tuzakForm()}
+ else if('tcikar'in d){tuzakFotoDegis(null);tuzakForm()}
  else if('tdur'in d)tctl?.abort();
  else if('tsera'in d){tsera=d.tsera;tuzakListe()}
  else if(d.tsil)tuzakGuncelle(d.tsil,{silindi:true},'Sayım silindi',()=>tuzakGuncelle(d.tsil,{silindi:false},'Geri getirildi'));
+ else if(d.tyok){if(eminMi(b))belgeSil('tuzaklar/'+d.tyok,tuzaklar.find(t=>t.id===d.tyok)?.foto)}
+ else if(d.tno){tno=+d.tno;tayni='';tuzakForm()}else if(d.tayni){tayni=d.tayni;tHata('');tuzakForm()}
+ else if('sbirles'in d){birles=!birles;harita()}else if(d.sbirlesle){if(b.dataset.emin)seraBirlestir(hsera,d.sbirlesle);else{b.dataset.emin=1;b.textContent=`${hsera} → ${d.sbirlesle}: birleştir, eminim`}}
+ else if(d.sayir)seraAyir(hsera,d.sayir);else if(d.spasif)seraPasif(hsera,true);else if(d.sizle)seraPasif(d.sizle,false);
  else if(d.tgeri)tuzakGuncelle(d.tgeri,{silindi:false},'Geri getirildi');
  else if(d.ohafta){ohafta=+d.ohafta;ozetCiz()}
  else if('hprob'in d){hprob=d.hprob;harita()}});
 
 /* açılış */
+$('#s-listegun').textContent=listeGun();
 fotoCiz();git('kontrol');
 taslakOku().then(t=>{if(!t)return;if(!fotolar.length)fotolar=(t.fotolar||[]).map((b,i)=>({blob:b,url:URL.createObjectURL(b),yakin:!!t.yakin?.[i]}));for(const a of ALAN)if(t.alan?.[a]!=null)$('#i-'+a).value=t.alan[a];takip=t.takip||null;yer=YER[t.yer]?t.yer:'';if(t.ilac){for(const a of UAL)if(t.ilac.alan?.[a])$('#u-'+a).value=t.ilac.alan[a];utur=TUR[t.ilac.utur]?t.ilac.utur:'ilac';duzen=t.ilac.duzen||null;ukayit=t.ilac.ukayit||null}ilacForm();fotoCiz();yanCiz()});
 pDb.then(d=>{db=d;if(!d){yuklendi=true;sorun='Kayıtlara buradan ulaşılamıyor. Sayfayı Claude\'da giriş yapmış olarak aç.';return tazele()}
@@ -1198,7 +1290,7 @@ pDb.then(d=>{db=d;if(!d){yuklendi=true;sorun='Kayıtlara buradan ulaşılamıyor
  d.collection('uygulamalar').orderBy('tarih','desc').limit(1000).onSnapshot(s=>{defter=s.docs.map(x=>{const v=x.data();return{...v,id:x.id,ad:String(v.ad||''),bolum:String(v.bolum||''),tarih:/^\d{4}-\d\d-\d\d$/.test(v.tarih)?v.tarih:gun(new Date(v.olustu||Date.now())),bekle:Number.isInteger(v.bekle)&&v.bekle>=0?v.bekle:null,tekrar:Number.isInteger(v.tekrar)&&v.tekrar>0&&v.tekrar<=60?v.tekrar:null}});tazele()},()=>tost('İlaç defterine ulaşılamadı. Sayfayı yeniden aç.'));
  d.collection('tuzaklar').orderBy('tarih','desc').limit(1000).onSnapshot(s=>{tuzaklar=s.docs.map(x=>tuzakNorm({...x.data(),id:x.id})).filter(Boolean);tazele()},()=>{});
  d.collection('ayarlar').limit(20).onSnapshot(s=>{for(const x of s.docs){const v=x.data();if(x.id==='genel')ayar={konum:String(v.konum||'').slice(0,60),bakma:[2,3,5,7].includes(v.bakma)?v.bakma:3,tuzakGun:[5,7,10,14].includes(v.tuzakGun)?v.tuzakGun:7,otoHava:v.otoHava===true};if(x.id==='hava')hava=havaNorm(v)}if(!s.metadata.fromCache)ayarGeldi=true;tazele();otoHava()},()=>{});
- d.collection('seralar').limit(200).onSnapshot(s=>{seralar=s.docs.map(x=>{const v=x.data();return{id:x.id,ad:String(v.ad||''),sira:Number.isInteger(v.sira)&&v.sira>0&&v.sira<=200?v.sira:0,dikim:/^\d{4}-\d\d-\d\d$/.test(v.dikim)?v.dikim:null}}).filter(x=>x.ad).sort((a,b)=>a.ad.localeCompare(b.ad,'tr',{numeric:true}));tazele()},()=>{});
+ d.collection('seralar').limit(200).onSnapshot(s=>{const S=s.docs.map(x=>{const v=x.data();return{id:x.id,takma:Array.isArray(v.takma)?v.takma.map(String).filter(Boolean):[],pasif:v.pasif===true,birlesti:String(v.birlesti||''),ad:String(v.ad||''),sira:Number.isInteger(v.sira)&&v.sira>0&&v.sira<=200?v.sira:0,dikim:/^\d{4}-\d\d-\d\d$/.test(v.dikim)?v.dikim:null}}).filter(x=>x.ad).sort((a,b)=>a.ad.localeCompare(b.ad,'tr',{numeric:true}));seralar=S.filter(x=>!x.birlesti);gizliSera=S.filter(x=>x.birlesti);tazele()},()=>{});
  const z=setTimeout(()=>{sorun='Kayıtlara henüz ulaşılamadı. İnternet yavaş olabilir.';tazele()},10000);
  d.collection('kontroller').orderBy('tarih','desc').limit(1000).onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(z);sorun='';yuklendi=true}
   const y=s.docs.map(x=>({...x.data(),id:x.id,...(hatalar[x.id]?{hata:hatalar[x.id]}:{})})).filter(x=>!yerel.some(l=>l.id===x.id));

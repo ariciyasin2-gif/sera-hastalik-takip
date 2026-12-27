@@ -1,4 +1,4 @@
-// İlaç sorgusunun bilinen ilaçlarla denenmesi. Çalıştırmak için: node --test test/
+// İlaç sorgusunun bilinen ilaçlarla denenmesi. Çalıştırmak için: node --test test/ilac.test.mjs
 // Bir değişiklik bu sonuçları bozarsa test kırmızı çıkar ve hata görülür.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -71,4 +71,48 @@ test('aynı gruptan üst üste ilaç uyarısı', () => {
   ];
   assert.equal(I.grupUyari('Azoxystrobin', '', '2026-12-27', U), null);
   assert.match(I.grupSozu(I.grupUyari('Azoxystrobin', '1. sera', '2026-12-27', K)), /aynı etki grubunda \(FRAC 11\)/);
+});
+
+test('adı benzeyen ama oranı, türü ya da adı farklı ilaca ruhsatlı denmez', () => {
+  for (const ad of ['DECİS 100 EC', 'ADMIRAL 5 SC', 'QUADRİS TOP', 'QUADRİS TOP 325 SC', 'DECİS 100 EC (Deltamethrin 100 g/l)', 'Deltamethrin 100 g/l']) {
+    const d = durum(ad);
+    assert.equal(d.r, 'g', ad);
+    assert.ok(!d.m.startsWith('Kabakta ruhsatlı'), `${ad}: ${d.m}`);
+  }
+});
+
+test('aynı ilacın farklı yazılışları ruhsatlı kalır', () => {
+  for (const ad of ['DECİS 2,5 EC', 'decis 2.5 ec', 'DECİS 25 EC', 'DECİS 2,5 EC (Deltamethrin)', 'DECİS 2,5 EC 100 ml', 'QUADRİS', 'QUADRİS 250 SC', 'COLLİS SC (Boscalid + Kresoxim-methyl)', 'Deltamethrin 25 g/l', 'PRIVEST']) {
+    assert.ok(durum(ad)?.m.startsWith('Kabakta ruhsatlı'), `${ad}: ${durum(ad)?.m}`);
+  }
+  assert.match(durum('DECİS').m, /Kayıttaki tam adı DECİS 2,5 EC/);
+});
+
+test('her kayıtlı ürün kendi adıyla ruhsatlı çıkar', () => {
+  const bozuk = [...new Set(I.KABAK.flatMap(r => r.u))].filter(u => I.adFark(u, u) || (u.length > 3 && !durum(u)?.m.startsWith('Kabakta ruhsatlı')));
+  assert.deepEqual(k(bozuk), []);
+});
+
+const etiket = (urun, etken, tur = 'ilac') => I.etiketKarar(I.etiketTemiz({ tur, urun, etken: etken.map(([yazan, oran]) => ({ yazan, oran })), net: true }));
+test('etiket: oran kayıttakiyle karşılaştırılır', () => {
+  assert.equal(etiket('DECİS 2,5 EC', [['Deltamethrin', '25 g/l']]).b, 'Kabakta ruhsatlı');
+  assert.equal(etiket('DECİS 2,5 EC', [['Deltamethrin', '']]).b, 'Kabakta ruhsatlı', 'ad harfi harfine aynı');
+  assert.equal(etiket('DECİS', [['Deltamethrin', '']]).b, 'Adı ve etken maddesi kayıtlı, oranı belli değil');
+  assert.equal(etiket('DECİS 100 EC', [['Deltamethrin', '100 g/l']]).b, 'Etken maddesi kayıtlı ama oranı farklı');
+  assert.equal(etiket('BAŞKA AD', [['Deltamethrin', '25 g/l']]).b, 'Etken maddesi kabakta kayıtlı, ilacın adı değil');
+  assert.equal(etiket('COLLİS SC', [['Boscalid', '200 g/l'], ['Kresoxim-methyl', '100 g/l']]).b, 'Kabakta ruhsatlı');
+  assert.equal(I.oranUy('500 g/kg', '%50'), 'ayni');
+  assert.equal(I.oranUy('%2,5', '25 g/l'), 'bilinmiyor');
+});
+
+test('etiket: gübre sanılsa da yasaklı etken madde uyarılır, gübrede olağan madde uyarılmaz', () => {
+  assert.equal(etiket('X', [['Chlorpyrifos', '480 g/l']], 'gubre').b, 'Yasaklı, bu ilacı atma');
+  assert.match(etiket('X', [['Phosphoric acid', '%54']], 'gubre').b, /gübre etiketi/);
+});
+
+test('sera adı farklı yazılsa da etki grubu uyarısı çıkar', () => {
+  const K = [{ id: 'a', tur: 'ilac', ad: 'Kresoxim-methyl', bolum: '1. sera', tarih: '2026-12-20' }];
+  assert.ok(I.grupUyari('Azoxystrobin', '1.sera', '2026-12-27', K));
+  assert.ok(I.grupUyari('Azoxystrobin', '1 Sera', '2026-12-27', K));
+  assert.equal(I.grupUyari('Azoxystrobin', '11 sera', '2026-12-27', K), null);
 });
