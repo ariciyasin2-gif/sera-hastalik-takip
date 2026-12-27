@@ -1,0 +1,61 @@
+# Sera hastalık riski: Home Assistant paketi
+# Kurulum için aynı klasördeki BENIOKU.md dosyasına bak.
+# Aşağıdaki üç adı kendi cihazlarının adıyla değiştir:
+#   sensor.sera_nem          → seradaki Zigbee termometrenin nem varlığı
+#   sensor.sera_sicaklik     → aynı termometrenin sıcaklık varlığı
+#   notify.mobile_app_telefon → telefonundaki Home Assistant uygulamasının bildirim servisi
+
+template:
+  - binary_sensor:
+      - name: "Sera nem yüksek"
+        unique_id: sera_nem_yuksek
+        # Nem %90 ve üstündeyse açık sayılır. Yaprakta su kaldığı saatlerin yaklaşık karşılığıdır.
+        state: "{{ states('sensor.sera_nem') | float(0) >= 90 }}"
+
+  - sensor:
+      - name: "Sera hastalık riski"
+        unique_id: sera_hastalik_riski
+        icon: mdi:leaf
+        # Uygulamadaki kuralla aynı: 6 saat ve üstü yüksek, 3-6 saat orta.
+        state: >-
+          {%- set saat = states('sensor.sera_yuksek_nem_suresi') | float(-1) -%}
+          {%- if saat < 0 -%}Bilinmiyor
+          {%- elif saat >= 6 -%}Yüksek
+          {%- elif saat >= 3 -%}Orta
+          {%- else -%}Düşük
+          {%- endif -%}
+        attributes:
+          yuksek_nem_saat: "{{ states('sensor.sera_yuksek_nem_suresi') | float(0) | round(1) }}"
+          sicaklik: "{{ states('sensor.sera_sicaklik') }}"
+
+sensor:
+  - platform: history_stats
+    name: "Sera yüksek nem süresi"
+    unique_id: sera_yuksek_nem_suresi
+    entity_id: binary_sensor.sera_nem_yuksek
+    state: "on"
+    type: time
+    end: "{{ now() }}"
+    duration:
+      hours: 24
+
+automation:
+  - id: sera_hastalik_riski_sabah
+    alias: "Sera hastalık riski sabah uyarısı"
+    description: "Son 24 saatte nem uzun süre %90'ın üstünde kaldıysa sabah telefona yazar."
+    mode: single
+    triggers:
+      - trigger: time
+        at: "07:30:00"
+    conditions:
+      - condition: state
+        entity_id: sensor.sera_hastalik_riski
+        state: ["Yüksek", "Orta"]
+    actions:
+      - action: notify.mobile_app_telefon
+        data:
+          title: "Sera: hastalık riski {{ states('sensor.sera_hastalik_riski') | lower }}"
+          message: >
+            Son 24 saatte nem {{ state_attr('sensor.sera_hastalik_riski', 'yuksek_nem_saat') }} saat %90'ın üstündeydi.
+            Mildiyö ve kurşuni küf için yaprak altına bak, sabah havalandır.
+            Kontrol yaparken bu saati uygulamadaki "Son 24 saatte nem kaç saat %90'ın üstündeydi?" alanına yaz.
