@@ -1,5 +1,5 @@
 // index.html içindeki ilaç kodunu sayfayı açmadan çalıştırır.
-// YARDIMCI-BASLA … YARDIMCI-BITTI ve TEST-BASLA … TEST-BITTI işaretli parçaları okur.
+// YARDIMCI-BASLA … YARDIMCI-BITTI, TEST-BASLA … TEST-BITTI ve OZELLIK-BASLA … OZELLIK-BITTI işaretli parçaları okur.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
@@ -18,5 +18,12 @@ const kucukH=x=>String(x||'').trim().toLocaleLowerCase('tr');
 ${parca('/* TEST-BASLA', '/* TEST-BITTI')}
 ({ara,anahtar,ilacDurum,gunSoz,bitti,etkiGrubu,grupUyari,grupSozu,YASAK,KABAK,GRUP,GUNFARK,LISTE,RECETE});`;
   return vm.runInNewContext(kod, { document: { querySelector: () => null }, console });
+}
+// Yarın riski, tuzak, harita yayılışı, hatırlatma ve haftalık özet hesapları
+export function yukleOzellik() {
+  const kod = `${parca('/* YARDIMCI-BASLA', '/* YARDIMCI-BITTI')}
+${parca('/* OZELLIK-BASLA', '/* OZELLIK-BITTI')}
+({gun,gunEkle,yarinRisk,havaTemiz,tuzakNet,tuzakHafta,tuzakUyari,tuzakTemiz,haftaBasi,yayilis,hatirlatmalar,haftaOzet,ozetMetin,TZ});`;
+  return vm.runInNewContext(kod, { console });
 }
 export { html };

@@ -11,6 +11,11 @@ Serada telefonla çekilen fotoğraftan sakız kabakta hastalık, zararlı ve bes
 - **İlaç işe yaradı mı:** Defterde her ilacın altında, o serada ilaçtan önceki ve sonraki kontrolün karşılaştırması görünür.
 - **Yüksek nem süresi:** Kontrolde son 24 saatte nemin kaç saat %90'ın üstünde kaldığını yazabilirsin. Uzun süre ıslak kalan yaprakta mildiyö kolay bulaştığı için risk buna göre hesaplanır.
 - **Excel'e aktar:** Kayıtlar ve ilaç defteri Excel'de açılan bir dosya olarak indirilir.
+- **Yarın riski:** Ayarlar'a seranın ilçesini yazınca Claude yarının hava tahminini internette arar. Uygulama nem ve sıcaklığa bakıp mildiyö, kurşuni küf ve soğuk için riski bir gün önceden gösterir. Tahmini telefonundaki hava uygulamasından kendin de yazabilirsin. Dış hava tahminidir; sera içi farklıdır.
+- **Ne çıktı, nereye yayıldı:** Haritada bir sorun seçince son 7 günde ve önceki 7 günde görüldüğü sıralar renkli görünür, yeni yayıldığı sıralar "+" ile işaretlenir.
+- **Yapışkan tuzak sayımı:** Tuzak sayfasında sarı ya da mavi tuzağın fotoğrafını çek. Fotoğraf dört parçaya bölünüp Claude'a gönderilir, beyazsinek, thrips ve diğer böcekler sayılır. Sayıyı düzeltip kaydedersin. Tuzak başına haftalık yakalama grafiği çıkar, artış olunca uyarır. Tuzak yenilenmediyse yeni yakalananlar önceki sayımdan çıkarılarak hesaplanır.
+- **Hatırlatmalar:** Kontrol sayfasında; bir seraya ayarladığın gün kadar bakılmadıysa, ilacın tekrar zamanı geldiyse (deftere "kaç gün sonra tekrar" yazınca), tuzaklar sayılmadıysa ve tekrar çekme günü geldiyse hatırlatır. "Tamam" o gün için gizler. Hatırlatmalar uygulama açılınca görünür, telefona bildirim gelmez.
+- **Haftalık özet:** Kayıtlar sayfasındaki düğmeyle açılır. Her serada hangi sorunun arttığını, gerilediğini, yeni çıktığını, tuzak sayılarını ve atılan ilaçları gösterir. Metni kopyalayıp ziraat mühendisine gönderebilir ya da dosya olarak indirebilirsin.
 - **Rehber:** Kabak hastalıkları, zararlıları, besin eksiklikleri ve yetiştirme bilgisi.
 
 ## Nasıl kullanılır?
@@ -118,7 +123,7 @@ Uygulama listeleri `index.html` içindeki kopyadan okur. `veri/` kaynağı göst
 
 Uygulama tek dosyadır, `index.html` olarak kalmalı.
 
-- **Testler:** `node --test test/ilac.test.mjs` ilaç sorgusunu bilinen ilaçlarla dener (yasaklı, ruhsatlı, reçeteli, hasada gün, etki grubu). GitHub'a her gönderimde kendiliğinden çalışır. `index.html` içindeki `YARDIMCI-BASLA`, `TEST-BASLA` ve `TEST-BITTI` işaretlerini silme, testler bu aralığı okur.
+- **Testler:** `node --test test/ilac.test.mjs` ilaç sorgusunu bilinen ilaçlarla dener (yasaklı, ruhsatlı, reçeteli, hasada gün, etki grubu). GitHub'a her gönderimde kendiliğinden çalışır. `node --test test/ozellik.test.mjs` yarın riski, tuzak hesabı, harita yayılışı, hatırlatma ve haftalık özet hesaplarını dener. `index.html` içindeki `YARDIMCI-BASLA`, `OZELLIK-BASLA`, `TEST-BASLA` ve bitiş işaretlerini silme, testler bu aralıkları okur.
 - **Bakanlık listesini yenileme:**
   1. Bakanlığın sitesinden yeni listeleri al, `veri/` klasöründeki dosyaları aynı biçimde güncelle.
   2. `node araclar/liste-guncelle.mjs` çalıştır. Uygulamadaki kopyayla farkları listeler, hiçbir şeyi değiştirmez.
