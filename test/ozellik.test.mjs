@@ -166,3 +166,58 @@ test('haftalık özet: artan, yeni ve geçen sorunlar', () => {
   assert.match(m, /Mildiyö: Arttı \(bu hafta 2, önceki hafta 1 yerde\)/);
   assert.match(m, /Yarın: dikkat\./);
 });
+
+test('yarın riski: nem bilinmiyorsa risk yok denmez', () => {
+  assert.equal(O.yarinRisk({ min: 14, max: 20 }).seviye, 'bilinmiyor');
+  assert.equal(O.yarinRisk({ min: 14, max: 20, yagis: true }).seviye, 'orta');
+  assert.equal(O.yarinRisk({ min: 5, max: 14 }).seviye, 'yuksek', 'soğuk uyarısı nemsiz de çalışır');
+  assert.equal(O.havaTemiz({ min: 5, max: 10 }, '2026-12-28'), null, 'tarihi yazılmayan tahmin alınmaz');
+});
+
+test('tuzak: aynı gün yazılan iki yüz toplanır, haftalık sayı şişmez', () => {
+  let R = O.tuzakNet([T('2026-12-27', { beyazsinek: 20 }, { id: 'a' }), T('2026-12-27', { beyazsinek: 20 }, { id: 'b', gun: 1, olustu: 1 })]);
+  assert.equal(R.length, 1);
+  assert.equal(R[0].hafta.beyazsinek, 40);
+  assert.deepEqual(k(R[0].idler), ['a', 'b']);
+  R = O.tuzakNet([T('2026-12-20', { beyazsinek: 5 }, { yeni: false }), T('2026-12-27', { beyazsinek: 20 }, { yeni: false }), T('2026-12-27', { beyazsinek: 18 }, { yeni: false, olustu: 1 })]);
+  assert.equal(R[1].net.beyazsinek, 33);
+});
+
+test('tuzak: aynı yerdeki numaralı tuzaklar ayrı sayılır', () => {
+  const R = O.tuzakNet([T('2026-12-27', { thrips: 10 }), T('2026-12-27', { thrips: 30 }, { no: 2 })]);
+  assert.deepEqual(k(R.map(r => r.hafta.thrips)), [10, 30]);
+});
+
+test('hatırlatma: aynı firmanın başka ilacı tekrar hatırlatmasını silmez', () => {
+  const D = (id, ad, tarih, tekrar) => ({ id, tur: 'ilac', ad, bolum: '1. sera', tarih, tekrar, silindi: false });
+  const H = d => O.hatirlatmalar({ bugun: '2026-12-27', bakma: 3, tuzakGun: 7, takip: null, kontroller: [], seralar: [], tuzak: [], defter: d }).length;
+  assert.equal(H([D('1', 'EFDAL FULKİT', '2026-12-20', 7), D('2', 'EFDAL CİPAZ', '2026-12-24', null)]), 1);
+  assert.equal(H([D('1', 'DECİS 2,5 EC (Deltamethrin)', '2026-12-20', 7), D('2', 'Decis', '2026-12-26', null)]), 0);
+});
+
+test('sera adları: nokta ve boşluk farkı tek sera sayılır, takma ad birleştirir', () => {
+  assert.equal(O.seraH('1. sera'), O.seraH('1 Sera'));
+  assert.notEqual(O.seraH('1.1 sera'), O.seraH('11 sera'));
+  const e = O.seraEsle([{ ad: '1. sera', takma: ['Büyük'] }], ['1.sera', 'büyük', '2 sera', '2. sera']);
+  assert.deepEqual(k(['1.sera', '1 sera', 'büyük', '2. sera', 'yeni', ''].map(e)), ['1. sera', '1. sera', '1. sera', '2 sera', 'yeni', '']);
+});
+
+test('bekleme günü yazılmayan ilaç bulunur', () => {
+  const U = { tur: 'ilac', bekle: null, tarih: '2026-12-22', silindi: false };
+  assert.equal(O.beklemeYok([U, { ...U, bekle: 0 }, { ...U, tur: 'gubre' }, { ...U, silindi: true }, { ...U, tarih: '2026-11-22' }], '2026-12-27').length, 1);
+});
+
+test('yanlış çıkan ama doğrusu yazılmayan tahmin sorun sayılmaz', () => {
+  const x = { sonuc: { uygun: true, saglikli: false, aciliyet: 'bugun', olasi: [{ ad: 'Mildiyö' }] } };
+  assert.equal(O.durumHesap(x), 'b');
+  assert.equal(O.durumHesap({ ...x, geri: { durum: 'yanlis', asil: '' } }), 'q');
+  assert.equal(O.baslikHesap({ ...x, geri: { durum: 'yanlis', asil: '' } }), 'Tahmin yanlış çıktı');
+  assert.equal(O.baslikHesap({ ...x, geri: { durum: 'yanlis', asil: 'Külleme' } }), 'Külleme');
+});
+
+test('ilaç işe yaradı mı: yalnızca aynı sıra karşılaştırılır', () => {
+  const u = { bolum: '1. sera', tarih: '2026-12-22' }, K = (tarih, sira, d, ad = 'Külleme') => ({ tarih, sira, d, ad, bolum: '1. sera', yer: null });
+  assert.deepEqual(k(O.ilacEtki(u, [K('2026-12-20', 7, 'b'), K('2026-12-26', 12, 's', '')])), { hasta: 1, bakilan: 0, iyi: 0, ayni: 0, kotu: 0, baska: 0 });
+  const e = O.ilacEtki(u, [K('2026-12-20', 7, 'b'), K('2026-12-26', 7, 'i'), K('2026-12-21', 8, 'g'), K('2026-12-26', 8, 'b'), K('2026-12-21', 9, 'g'), K('2026-12-26', 9, 'i', 'Mildiyö')]);
+  assert.deepEqual(k(e), { hasta: 3, bakilan: 3, iyi: 1, ayni: 0, kotu: 1, baska: 1 });
+});

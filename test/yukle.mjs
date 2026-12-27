@@ -16,14 +16,14 @@ export function yukle() {
   const kod = `${parca('/* YARDIMCI-BASLA', '/* YARDIMCI-BITTI')}
 const kucukH=x=>String(x||'').trim().toLocaleLowerCase('tr');
 ${parca('/* TEST-BASLA', '/* TEST-BITTI')}
-({ara,anahtar,ilacDurum,gunSoz,bitti,etkiGrubu,grupUyari,grupSozu,YASAK,KABAK,GRUP,GUNFARK,LISTE,RECETE});`;
+({ara,anahtar,ilacDurum,gunSoz,bitti,etkiGrubu,adFark,oranUy,etiketKarar,etiketTemiz,grupUyari,grupSozu,YASAK,KABAK,GRUP,GUNFARK,LISTE,RECETE});`;
   return vm.runInNewContext(kod, { document: { querySelector: () => null }, console });
 }
 // Yarın riski, tuzak, harita yayılışı, hatırlatma ve haftalık özet hesapları
 export function yukleOzellik() {
   const kod = `${parca('/* YARDIMCI-BASLA', '/* YARDIMCI-BITTI')}
 ${parca('/* OZELLIK-BASLA', '/* OZELLIK-BITTI')}
-({gun,gunEkle,yarinRisk,havaTemiz,tuzakNet,tuzakHafta,tuzakUyari,tuzakTemiz,haftaBasi,yayilis,hatirlatmalar,haftaOzet,ozetMetin,TZ});`;
+({gun,gunEkle,yarinRisk,havaTemiz,tuzakNet,tuzakHafta,tuzakUyari,tuzakTemiz,tuzakGunluk,seraH,seraEsle,beklemeYok,durumHesap,baslikHesap,ilacEtki,haftaBasi,yayilis,hatirlatmalar,haftaOzet,ozetMetin,TZ});`;
   return vm.runInNewContext(kod, { console });
 }
 export { html };

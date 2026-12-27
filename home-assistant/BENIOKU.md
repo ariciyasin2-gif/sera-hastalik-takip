@@ -25,6 +25,8 @@ Bu kaba bir hesaptır. Riskin yüksek çıkması hastalık var demek değildir, 
 
 - **Sera nem yüksek**: nem şu an %90 ve üstündeyse açık.
 - **Sera yüksek nem süresi**: son 24 saatte nemin %90'ın üstünde kaldığı saat.
-- **Sera hastalık riski**: Yüksek, Orta, Düşük ya da Bilinmiyor.
+- **Sera nem veri süresi**: son 24 saatte termometreden kaç saat veri geldiği.
+- **Sera hastalık riski**: Yüksek, Orta, Düşük ya da Bilinmiyor. Termometre koparsa ya da son 24 saatin 18 saatinden azında veri varsa "Düşük" yerine "Bilinmiyor" yazar.
+- Termometreden 1 saat veri gelmezse telefonuna ayrı bir bildirim gelir.
 
-Sayaç yeni kurulduğunda geçmişi bilmez, ilk gün düşük gösterebilir. Bildirim saatini değiştirmek için `at: "07:30:00"` satırını düzelt.
+Sayaç yeni kurulduğunda geçmişi bilmez, ilk gün "Bilinmiyor" gösterir. Bildirim saatini değiştirmek için `at: "07:30:00"` satırını düzelt.

@@ -1,6 +1,6 @@
 # Sera hastalık riski: Home Assistant paketi
 # Kurulum için aynı klasördeki BENIOKU.md dosyasına bak.
-# Aşağıdaki üç adı kendi cihazlarının adıyla değiştir:
+# Aşağıdaki üç adı kendi cihazlarının adıyla değiştir (her yerde):
 #   sensor.sera_nem          → seradaki Zigbee termometrenin nem varlığı
 #   sensor.sera_sicaklik     → aynı termometrenin sıcaklık varlığı
 #   notify.mobile_app_telefon → telefonundaki Home Assistant uygulamasının bildirim servisi
@@ -10,6 +10,8 @@ template:
       - name: "Sera nem yüksek"
         unique_id: sera_nem_yuksek
         # Nem %90 ve üstündeyse açık sayılır. Yaprakta su kaldığı saatlerin yaklaşık karşılığıdır.
+        # Termometreden veri gelmiyorsa "kapalı" değil "kullanılamıyor" olur.
+        availability: "{{ states('sensor.sera_nem') | is_number }}"
         state: "{{ states('sensor.sera_nem') | float(0) >= 90 }}"
 
   - sensor:
@@ -17,15 +19,18 @@ template:
         unique_id: sera_hastalik_riski
         icon: mdi:leaf
         # Uygulamadaki kuralla aynı: 6 saat ve üstü yüksek, 3-6 saat orta.
+        # Son 24 saatin 18 saatinden azında veri varsa "Düşük" denmez, "Bilinmiyor" yazar.
         state: >-
           {%- set saat = states('sensor.sera_yuksek_nem_suresi') | float(-1) -%}
-          {%- if saat < 0 -%}Bilinmiyor
-          {%- elif saat >= 6 -%}Yüksek
+          {%- set veri = states('sensor.sera_nem_veri_suresi') | float(0) -%}
+          {%- if saat >= 6 -%}Yüksek
           {%- elif saat >= 3 -%}Orta
+          {%- elif saat < 0 or veri < 18 or not states('sensor.sera_nem') | is_number -%}Bilinmiyor
           {%- else -%}Düşük
           {%- endif -%}
         attributes:
           yuksek_nem_saat: "{{ states('sensor.sera_yuksek_nem_suresi') | float(0) | round(1) }}"
+          veri_saat: "{{ states('sensor.sera_nem_veri_suresi') | float(0) | round(1) }}"
           sicaklik: "{{ states('sensor.sera_sicaklik') }}"
 
 sensor:
@@ -34,6 +39,19 @@ sensor:
     unique_id: sera_yuksek_nem_suresi
     entity_id: binary_sensor.sera_nem_yuksek
     state: "on"
+    type: time
+    end: "{{ now() }}"
+    duration:
+      hours: 24
+
+  # Son 24 saatte termometreden kaç saat veri geldi
+  - platform: history_stats
+    name: "Sera nem veri süresi"
+    unique_id: sera_nem_veri_suresi
+    entity_id: binary_sensor.sera_nem_yuksek
+    state:
+      - "on"
+      - "off"
     type: time
     end: "{{ now() }}"
     duration:
@@ -59,3 +77,21 @@ automation:
             Son 24 saatte nem {{ state_attr('sensor.sera_hastalik_riski', 'yuksek_nem_saat') }} saat %90'ın üstündeydi.
             Mildiyö ve kurşuni küf için yaprak altına bak, sabah havalandır.
             Kontrol yaparken bu saati uygulamadaki "Son 24 saatte nem kaç saat %90'ın üstündeydi?" alanına yaz.
+
+  - id: sera_termometre_koptu
+    alias: "Sera termometresinden veri gelmiyor"
+    description: "Nem verisi 1 saat gelmezse telefona yazar. Veri yokken risk hesaplanamaz."
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: sensor.sera_nem
+        to:
+          - "unavailable"
+          - "unknown"
+        for:
+          hours: 1
+    actions:
+      - action: notify.mobile_app_telefon
+        data:
+          title: "Sera termometresinden veri gelmiyor"
+          message: "1 saattir nem okunmuyor. Pilini ve bağlantısını kontrol et. Veri gelene kadar hastalık riski hesaplanamaz."
